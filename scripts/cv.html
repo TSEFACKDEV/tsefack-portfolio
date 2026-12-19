@@ -11,14 +11,16 @@
     <title>Calvin Klein Tsefack — Fullstack Developer CV</title>
     <style>
       :root {
-        --ink: #17211f;
-        --muted: #3d4a47;
-        --soft: #52605c;
-        --accent: #0e4a43;
-        --gold: #a8732a;
-        --wash: #f2f7f5;
-        --rule: #cfdcd8;
-        --paper: #ffffff;
+        --ink: #eaf2f7;
+        --muted: #a9b8c4;
+        --soft: #7f93a3;
+        --accent: #3fe0ff;
+        --accent-dim: #2e9db5;
+        --amber: #f2b35c;
+        --wash: #0b1118;
+        --rule: #1e2e3a;
+        --paper: #05080d;
+        --sep: #4b6070;
       }
 
       * {
@@ -28,6 +30,7 @@
       @page {
         size: A4;
         margin: 8.5mm 13mm 8.5mm;
+        background: #05080d;
       }
 
       html {
@@ -52,6 +55,7 @@
       /* Header */
       .header {
         background: var(--wash);
+        border: 0.75pt solid var(--rule);
         border-left: 3.5pt solid var(--accent);
         padding: 8.5pt 12pt 8pt;
         margin-bottom: 2pt;
@@ -97,7 +101,7 @@
       }
 
       .sep {
-        color: var(--gold);
+        color: var(--sep);
         padding: 0 1pt;
       }
 
@@ -127,7 +131,7 @@
         height: 2pt;
         margin-right: 5pt;
         vertical-align: 2pt;
-        background: var(--gold);
+        background: var(--accent);
       }
 
       p {
@@ -144,7 +148,8 @@
       .skills {
         margin: 0;
         background: var(--wash);
-        border-left: 2pt solid var(--rule);
+        border: 0.75pt solid var(--rule);
+        border-left: 2pt solid var(--accent);
         padding: 7pt 9pt;
       }
 
@@ -193,8 +198,12 @@
       }
 
       .meta strong {
-        color: var(--gold);
+        color: var(--ink);
         font-weight: 700;
+      }
+
+      .meta strong.status {
+        color: var(--amber);
       }
 
       .tech {
@@ -227,7 +236,7 @@
       }
 
       li::marker {
-        color: var(--gold);
+        color: var(--accent-dim);
       }
 
       /* Education / awards */
@@ -259,6 +268,8 @@
         margin: 3.5pt 0 0;
         padding: 4pt 8pt;
         background: var(--wash);
+        border: 0.75pt solid var(--rule);
+        border-left: 2pt solid var(--accent-dim);
         font-size: 8.6pt;
         line-height: 1.4;
         color: var(--soft);
@@ -369,7 +380,7 @@
         <article class="entry">
           <h3>Check! Games! — Fullstack &amp; Flutter Developer</h3>
           <p class="meta">
-            <strong>Live</strong> web and Android app ·
+            <strong class="status">Live</strong> web and Android app ·
             github.com/TSEFACKDEV/check_games · 2026–Present
           </p>
           <ul>
@@ -403,7 +414,7 @@
         <article class="entry">
           <h3>FiscCam — Fullstack Developer (Team of 4)</h3>
           <p class="meta">
-            <strong>Live:</strong> fiscam.vercel.app ·
+            <strong class="status">Live:</strong> fiscam.vercel.app ·
             github.com/eunicefelixtine/FiscCam · 2026–Present
           </p>
           <ul>
@@ -505,7 +516,7 @@
         <article class="entry">
           <h3>BuyAndSale — Fullstack Developer</h3>
           <p class="meta">
-            <strong>Live:</strong> buyandsale.cm · 2025
+            <strong class="status">Live:</strong> buyandsale.cm · 2025
           </p>
           <ul>
             <li>
