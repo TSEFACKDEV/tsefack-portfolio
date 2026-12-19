@@ -76,6 +76,22 @@ export type FrProject = {
 
 export const frProjects: FrProject[] = [
   {
+    slug: "checkgames",
+    title: "Check! Games!",
+    tag: "Jeu de cartes camerounais · en ligne",
+    description:
+      "Jeu de cartes camerounais réédité en Flutter pour Android et le web : matchmaking mondial en un bouton, compte joueur, progression, classements, appel audio/vidéo WebRTC et tableau de bord admin. L'hôte reste autoritaire et chaque joueur ne reçoit que sa propre main.",
+    stack: ["Flutter", "Dart", "Cloudflare Workers", "WebSocket", "WebRTC"],
+  },
+  {
+    slug: "fiscam",
+    title: "FiscCam",
+    tag: "Gestion fiscale · PWA · en ligne",
+    description:
+      "PWA bilingue qui aide les commerçants camerounais à comprendre leurs obligations fiscales, suivre leurs paiements et conserver leurs justificatifs. Projet en équipe de quatre : simulateur IGS, préparation de déclaration, ventes et dépenses hors ligne, factures avec TVA, aide, annuaire et back-office de règles versionnées.",
+    stack: ["Next.js", "TypeScript", "PWA", "IndexedDB", "Vitest"],
+  },
+  {
     slug: "faucon",
     title: "Faucon",
     tag: "Télémétrie de flotte · en production",
