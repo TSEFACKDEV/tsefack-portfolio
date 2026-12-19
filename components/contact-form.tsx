@@ -25,17 +25,11 @@ export function ContactForm() {
     setOpened(true);
   }
 
-  const inputClass =
-    "w-full rounded-lg border border-white/12 bg-white/[0.045] px-3.5 py-2.5 text-[12.5px] text-white placeholder:text-white/25 transition-colors duration-300 focus:border-[#d8b878]/60 focus:bg-white/[0.07] focus:outline-none";
-
   return (
     <form onSubmit={handleSubmit} className="relative">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="name"
-            className="label mb-2 block text-[7.5px] text-white/45"
-          >
+          <label htmlFor="name" className="label mb-2 block text-muted">
             Your name
           </label>
           <input
@@ -45,14 +39,11 @@ export function ContactForm() {
             required
             autoComplete="name"
             placeholder="Jane Doe"
-            className={inputClass}
+            className="field"
           />
         </div>
         <div>
-          <label
-            htmlFor="email"
-            className="label mb-2 block text-[7.5px] text-white/45"
-          >
+          <label htmlFor="email" className="label mb-2 block text-muted">
             Your email
           </label>
           <input
@@ -62,16 +53,13 @@ export function ContactForm() {
             required
             autoComplete="email"
             placeholder="jane@company.com"
-            className={inputClass}
+            className="field"
           />
         </div>
       </div>
 
       <div className="mt-4">
-        <label
-          htmlFor="message"
-          className="label mb-2 block text-[7.5px] text-white/45"
-        >
+        <label htmlFor="message" className="label mb-2 block text-muted">
           What are we building?
         </label>
         <textarea
@@ -80,23 +68,23 @@ export function ContactForm() {
           required
           rows={4}
           placeholder="A few words about the project, the timeline and the team."
-          className={`${inputClass} resize-none`}
+          className="field resize-none"
         />
       </div>
 
-      <button
-        type="submit"
-        className="group mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#d8b878] px-5 py-3 text-[12px] font-semibold text-[#08182b] transition-all duration-300 hover:gap-3.5 hover:bg-[#e4c98f]"
-      >
+      <button type="submit" className="btn-primary mt-5 w-full justify-center">
         Send the message
         <Send
-          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="arrow h-3.5 w-3.5"
           strokeWidth={1.9}
           aria-hidden="true"
         />
       </button>
 
-      <p aria-live="polite" className="mt-3 text-[9.5px] leading-relaxed text-white/35">
+      <p
+        aria-live="polite"
+        className="mt-3 text-[13.5px] leading-relaxed text-faint"
+      >
         {opened
           ? "Your mail app should be open. If not, write to me directly."
           : "This opens your email app with the message pre-filled. No data is stored."}
@@ -104,10 +92,10 @@ export function ContactForm() {
 
       <a
         href={`mailto:${profile.email}`}
-        className="mt-1 inline-flex items-center gap-1 text-[9.5px] text-white/45 underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#d8b878]"
+        className="mt-1 inline-flex min-h-[44px] items-center gap-1 text-[14px] text-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-accent"
       >
         Prefer email? Write directly
-        <ArrowUpRight className="h-2.5 w-2.5" strokeWidth={2} aria-hidden="true" />
+        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
       </a>
     </form>
   );

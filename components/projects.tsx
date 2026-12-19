@@ -17,10 +17,10 @@ export function Projects({ projects }: ProjectsProps) {
   return (
     <section
       id="work"
-      className="relative overflow-hidden border-y border-line bg-bg-soft/40 py-24 sm:py-32"
+      className="relative overflow-hidden border-y border-line bg-bg-soft/40 py-20 sm:py-28"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-32 top-40 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,var(--glow),transparent_70%)] opacity-60 blur-2xl" />
+        <div className="absolute inset-0 grid-bg opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent_55%)]" />
       </div>
 
       <div className="shell relative">
@@ -29,8 +29,7 @@ export function Projects({ projects }: ProjectsProps) {
           eyebrow="Selected work"
           title={
             <>
-              Products, not{" "}
-              <span className="italic text-accent">promises</span>.
+              Products, not <span className="text-accent">promises</span>.
             </>
           }
           description="A selection of commercial platforms, academic projects and personal builds — designed, engineered and shipped from Douala."
@@ -39,12 +38,12 @@ export function Projects({ projects }: ProjectsProps) {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-[11px] font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="btn-ghost btn-sm mt-6"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             More on GitHub
             <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="arrow h-3.5 w-3.5"
               strokeWidth={1.7}
               aria-hidden="true"
             />
@@ -52,16 +51,16 @@ export function Projects({ projects }: ProjectsProps) {
         </SectionHeading>
 
         {projects.length === 0 ? (
-          <div className="mt-14 rounded-2xl border border-dashed border-line-strong px-6 py-16 text-center">
+          <div className="mt-14 border border-dashed border-line-strong px-6 py-16 text-center">
             <FolderGit2
               className="mx-auto h-5 w-5 text-faint"
               strokeWidth={1.5}
               aria-hidden="true"
             />
-            <p className="mt-4 font-serif text-2xl text-ink">
+            <p className="mt-4 font-display text-2xl font-semibold text-ink">
               New work is on the way.
             </p>
-            <p className="mt-2 text-[12px] text-muted">
+            <p className="mt-2 text-base text-muted">
               Projects published from the studio will appear here.
             </p>
           </div>
@@ -98,11 +97,11 @@ export function Projects({ projects }: ProjectsProps) {
         <div className="mt-20 border-t border-line pt-10">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="label text-accent">GitHub index</p>
-              <h3 className="mt-3 font-serif text-[clamp(1.9rem,3.4vw,2.7rem)] leading-none tracking-tight text-ink">
+              <span className="label text-accent">GitHub index</span>
+              <h3 className="mt-3 font-display text-[clamp(1.9rem,3.4vw,2.7rem)] font-semibold leading-[1] tracking-[-0.02em] text-ink">
                 Also on GitHub.
               </h3>
-              <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted">
+              <p className="mt-3 max-w-md text-base leading-[1.7] text-muted">
                 Systems programming, payment flows and experiments that live
                 outside the case studies — all public.
               </p>
@@ -111,50 +110,50 @@ export function Projects({ projects }: ProjectsProps) {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-fit items-center gap-2 text-[11px] font-semibold text-ink transition-colors hover:text-accent"
+              className="group inline-flex min-h-[44px] w-fit items-center gap-2 text-sm font-semibold text-ink transition-colors duration-150 hover:text-accent"
             >
               Browse all repositories
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 strokeWidth={1.7}
                 aria-hidden="true"
               />
             </a>
           </div>
 
-          <div className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {githubExtras.map((extra) => (
               <a
                 key={extra.name}
                 href={extra.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-5 bg-surface p-5 transition-colors duration-300 hover:bg-surface-strong"
+                className="group flex flex-col justify-between gap-5 bg-surface p-5 transition-colors duration-150 hover:bg-surface-strong sm:p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <h4 className="text-[13px] font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
+                    <h4 className="font-display text-[17px] font-semibold leading-tight tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
                       {extra.name}
                     </h4>
                     <ArrowUpRight
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                      className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                       strokeWidth={1.7}
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                  <p className="mt-2 text-[15px] leading-[1.65] text-muted">
                     {extra.description}
                   </p>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.12em] text-faint">
+                <div className="label flex flex-wrap items-center gap-x-2 gap-y-1 text-faint">
                   <span>{extra.language}</span>
-                  <span aria-hidden="true" className="text-accent/60">
-                    ·
+                  <span aria-hidden="true" className="text-accent/70">
+                    /
                   </span>
-                  <span>{extra.year}</span>
+                  <span className="tabular">{extra.year}</span>
                   {extra.live && (
                     <span className="ml-auto inline-flex items-center gap-1.5 text-accent">
-                      <span className="h-1 w-1 rounded-full bg-accent" />
+                      <span className="h-1.5 w-1.5 bg-accent" />
                       Live
                     </span>
                   )}
@@ -166,21 +165,21 @@ export function Projects({ projects }: ProjectsProps) {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-5 bg-surface p-5 transition-colors duration-300 hover:bg-surface-strong"
+              className="group flex flex-col justify-between gap-5 bg-surface p-5 transition-colors duration-150 hover:bg-surface-strong sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h4 className="text-[13px] font-semibold tracking-tight text-ink transition-colors group-hover:text-accent">
+                  <h4 className="font-display text-[17px] font-semibold leading-tight tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
                     And many more
                   </h4>
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                  <p className="mt-2 text-[15px] leading-[1.65] text-muted">
                     Experiments, coursework and prototypes — the whole workshop,
                     in the open.
                   </p>
                 </div>
-                <GithubIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-faint" />
+                <GithubIcon className="mt-1 h-4 w-4 shrink-0 text-faint" />
               </div>
-              <span className="font-mono text-[7.5px] uppercase tracking-[0.12em] text-accent">
+              <span className="label text-accent">
                 github.com/TSEFACKDEV
               </span>
             </a>

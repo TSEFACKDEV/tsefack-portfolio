@@ -77,6 +77,17 @@ export type Project = {
   highlights: string[];
 };
 
+/**
+ * A linked demo is only presented as live when it is actually reachable.
+ * Faucon's demo host is offline, so its case study is the destination.
+ */
+export function liveHref(
+  project: Pick<Project, "slug" | "href">,
+): string | undefined {
+  if (!project.href) return undefined;
+  return project.slug === "faucon" ? undefined : project.href;
+}
+
 export type GithubExtra = {
   name: string;
   description: string;

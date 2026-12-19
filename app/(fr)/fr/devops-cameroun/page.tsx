@@ -222,7 +222,7 @@ export default function DevopsPage() {
         title={
           <>
             DevOps et infrastructure{" "}
-            <span className="italic text-accent">au Cameroun</span>.
+            <span className="text-accent">au Cameroun</span>.
           </>
         }
         lead={
@@ -233,62 +233,59 @@ export default function DevopsPage() {
           </>
         }
       >
-        <a
-          href="#contact"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-bg transition-all duration-300 hover:gap-3.5 dark:bg-accent dark:text-accent-contrast"
-        >
+        <a href="#contact" className="btn-primary btn-lg">
           Fiabiliser mon infrastructure
           <ArrowDownRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+            className="arrow h-4 w-4"
             strokeWidth={1.8}
             aria-hidden="true"
           />
         </a>
         <Link
           href="/fr/developpeur-fullstack-cameroun"
-          className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
+          className="btn-ghost btn-lg"
         >
           Voir l&apos;offre fullstack
           <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="arrow h-4 w-4"
             strokeWidth={1.8}
             aria-hidden="true"
           />
         </Link>
       </FrHero>
 
-      <section id="services" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="services" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="01"
             eyebrow="Prestations"
             title={
               <>
-                De l&apos;automatisation à la <span className="italic text-accent">supervision</span>.
+                De l&apos;automatisation à la <span className="text-accent">supervision</span>.
               </>
             }
             description="Une intervention ciblée ou un accompagnement complet, selon l'état de votre infrastructure."
           />
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Reveal key={service.title} delay={index * 0.05}>
-                  <article className="card-lift flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
-                    <span className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-bg text-accent">
+                <Reveal key={service.title} delay={index * 0.05} className="bg-surface">
+                  <article className="flex h-full flex-col p-6 sm:p-7">
+                    <span className="icon-box">
                       <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 text-[16px] font-semibold leading-tight tracking-tight text-ink">
+                    <h3 className="mt-5 font-display text-[21px] font-semibold leading-tight tracking-[-0.015em] text-ink">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
+                    <p className="mt-2.5 text-base leading-[1.7] text-muted">
                       {service.description}
                     </p>
                     <ul className="mt-5 space-y-2 border-t border-line pt-4">
                       {service.points.map((point) => (
-                        <li key={point} className="flex gap-2.5 text-[11.5px] leading-snug text-muted">
-                          <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
+                        <li key={point} className="flex gap-2.5 text-[15px] leading-snug text-muted">
+                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
                           {point}
                         </li>
                       ))}
@@ -301,35 +298,35 @@ export default function DevopsPage() {
         </div>
       </section>
 
-      <section id="realisations" className="py-24 sm:py-28">
+      <section id="realisations" className="py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="02"
             eyebrow="Réalisations"
             title={
               <>
-                Des systèmes <span className="italic text-accent">en marche</span>.
+                Des systèmes <span className="text-accent">en marche</span>.
               </>
             }
             description="Des exemples concrets de pipelines, de conteneurs et de services déployés."
           />
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
             {realisations.map((item, index) => {
               const external = item.href.startsWith("http");
               const inner = (
                 <>
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-[16.5px] font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
+                    <h3 className="font-display text-[21px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-150 group-hover:text-accent">
                       {item.title}
                     </h3>
                     <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                       strokeWidth={1.7}
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-3 text-[13px] leading-relaxed text-muted">{item.text}</p>
+                  <p className="mt-3 text-base leading-[1.7] text-muted">{item.text}</p>
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {item.tags.map((tag) => (
                       <span key={tag} className="chip">
@@ -341,13 +338,13 @@ export default function DevopsPage() {
               );
 
               return (
-                <Reveal key={item.title} delay={index * 0.06}>
+                <Reveal key={item.title} delay={index * 0.06} className="h-full">
                   {external ? (
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="card-lift group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7"
+                      className="card-lift group flex h-full flex-col border border-line bg-surface p-6 sm:p-7"
                     >
                       {inner}
                     </a>
@@ -355,7 +352,7 @@ export default function DevopsPage() {
                     <Link
                       href={item.href}
                       hrefLang="en"
-                      className="card-lift group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7"
+                      className="card-lift group flex h-full flex-col border border-line bg-surface p-6 sm:p-7"
                     >
                       {inner}
                     </Link>
@@ -367,30 +364,30 @@ export default function DevopsPage() {
         </div>
       </section>
 
-      <section id="principes" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="principes" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="03"
             eyebrow="Principes"
             title={
               <>
-                Simple, solide, <span className="italic text-accent">documenté</span>.
+                Simple, solide, <span className="text-accent">documenté</span>.
               </>
             }
             description="Quatre règles que j'applique à chaque infrastructure, même la plus petite."
           />
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06}>
-                <div className="h-full rounded-2xl border border-line bg-surface p-6">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-accent">
+              <Reveal key={item.title} delay={index * 0.06} className="bg-surface">
+                <div className="h-full p-6 sm:p-7">
+                  <span className="label tabular text-accent">
                     0{index + 1}
                   </span>
-                  <h3 className="mt-4 text-[15px] font-semibold tracking-tight text-ink">
+                  <h3 className="mt-4 font-display text-[20px] font-semibold leading-tight tracking-[-0.015em] text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.text}</p>
+                  <p className="mt-2 text-base leading-[1.7] text-muted">{item.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -398,15 +395,15 @@ export default function DevopsPage() {
         </div>
       </section>
 
-      <section id="contexte" className="py-24 sm:py-28">
+      <section id="contexte" className="py-20 sm:py-28">
         <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <span className="label text-accent">04</span>
-            <h2 className="mt-5 font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.015em] text-ink">
-              Le DevOps <span className="italic text-accent">au Cameroun</span>, concrètement.
+            <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink">
+              Le DevOps <span className="text-accent">au Cameroun</span>, concrètement.
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="space-y-5 text-[14px] leading-[1.85] text-muted">
+          <Reveal delay={0.1} className="space-y-5 text-base leading-[1.85] text-muted">
             <p>
               Au Cameroun, beaucoup d&apos;équipes déploient encore à la main : copie
               de fichiers, redémarrage de service, configuration modifiée directement
@@ -442,14 +439,14 @@ export default function DevopsPage() {
         </div>
       </section>
 
-      <section id="faq" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="faq" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="05"
             eyebrow="Questions fréquentes"
             title={
               <>
-                Infrastructure : <span className="italic text-accent">les bases</span>.
+                Infrastructure : <span className="text-accent">les bases</span>.
               </>
             }
             description="Budget, expérience, serveurs existants et cloud."

@@ -1,92 +1,81 @@
-import fs from "node:fs";
-import path from "node:path";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowUpRight,
   Download,
+  GraduationCap,
   MapPin,
   Radar,
-  Sparkles,
 } from "lucide-react";
 import { profile } from "@/lib/content";
-import { ProfilePlate } from "./profile-plate";
-
-const hasPortrait = fs.existsSync(
-  path.join(process.cwd(), "public", "portrait.jpg"),
-);
+import { HeroScene } from "./hero-scene";
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-44"
+      className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-36"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 grid-paper opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
-        <div className="absolute -right-[12%] -top-[18%] h-[560px] w-[560px] animate-drift rounded-full bg-[radial-gradient(circle_at_center,var(--glow),transparent_66%)] blur-2xl" />
-        <div className="absolute -left-24 top-1/2 h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_70%)] blur-2xl" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute inset-0 grid-bg [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
+        <div className="absolute -right-40 top-24 hidden h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_64%)] lg:block" />
       </div>
 
       <div className="shell relative">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 xl:gap-20">
-          <div>
-            <div
-              className="rise flex flex-wrap items-center gap-x-4 gap-y-3"
-              style={{ animationDelay: "80ms" }}
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5">
-                <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-                <span className="label text-[8.5px] text-muted">
-                  {profile.availability}
-                </span>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 xl:gap-14">
+          <div
+            className="hero-in"
+            style={{ "--d": "40ms" } as CSSProperties}
+          >
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <span className="hud-chip min-h-[32px]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rotate-45 bg-accent shadow-[0_0_8px_var(--accent-glow)]"
+                />
+                {profile.availability}
               </span>
-              <span className="label text-[8.5px] text-faint">
+              <span className="label text-faint">
                 {profile.location} · {profile.timezone}
               </span>
             </div>
 
-            <h1
-              className="rise mt-7 font-serif text-[clamp(3.6rem,9vw,7rem)] leading-[0.86] tracking-[-0.025em] text-ink"
-              style={{ animationDelay: "160ms" }}
-            >
+            <h1 className="mt-7 font-display text-[clamp(3.25rem,7.4vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.03em] text-ink">
               Calvin Klein
-              <span className="mt-1 block italic">
-                Tsefack<span className="not-italic text-accent">.</span>
+              <span className="mt-1 block">
+                Tsefack<span className="text-accent">.</span>
               </span>
             </h1>
 
-            <div
-              className="rise mt-7 flex items-center gap-3"
-              style={{ animationDelay: "240ms" }}
-            >
-              <span aria-hidden="true" className="h-px w-8 bg-accent/70" />
-              <p className="label text-[9px] text-muted">
+            <div className="mt-7 flex items-start gap-3">
+              <span
+                aria-hidden="true"
+                className="mt-[0.55rem] h-px w-8 shrink-0 bg-accent"
+              />
+              <p className="label text-[0.75rem] text-muted">
                 Final-Year Software Engineering Student · Fullstack Developer
               </p>
             </div>
 
-            <p
-              className="rise mt-6 max-w-xl text-[15px] leading-[1.75] text-muted sm:text-base"
-              style={{ animationDelay: "320ms" }}
-            >
+            <p className="mt-6 max-w-[34rem] text-base leading-[1.75] text-muted sm:text-[1.0625rem]">
               Final-year software engineering student at NHPSD (Level 5),
               ranked first of my class. I build thoughtful, resilient web,
               mobile and API products with TypeScript, C#/.NET and a growing
               love for systems.
             </p>
 
-            <div
-              className="rise mt-9 flex flex-wrap items-center gap-3"
-              style={{ animationDelay: "400ms" }}
-            >
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#work"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-bg transition-all duration-300 hover:gap-3.5 dark:bg-accent dark:text-accent-contrast"
+                className="btn-primary justify-center sm:justify-start"
               >
                 View selected work
                 <ArrowDownRight
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  className="arrow h-4 w-4"
                   strokeWidth={1.8}
                   aria-hidden="true"
                 />
@@ -95,10 +84,10 @@ export function Hero() {
                 href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
+                className="btn-ghost justify-center sm:justify-start"
               >
                 <Download
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  className="h-4 w-4"
                   strokeWidth={1.8}
                   aria-hidden="true"
                 />
@@ -106,20 +95,16 @@ export function Hero() {
               </a>
             </div>
 
-            <div
-              className="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6"
-              style={{ animationDelay: "480ms" }}
-            >
-              <span className="inline-flex items-center gap-2 text-[11px] text-muted">
-                <Sparkles
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line pt-4">
+              <span className="label inline-flex items-center gap-2 text-muted">
+                <GraduationCap
                   className="h-3.5 w-3.5 text-accent"
                   strokeWidth={1.7}
                   aria-hidden="true"
                 />
                 Top of class, 2024 – 2025
               </span>
-              <span className="hidden h-3 w-px bg-line-strong sm:block" />
-              <span className="inline-flex items-center gap-2 text-[11px] text-muted">
+              <span className="label inline-flex items-center gap-2 text-muted">
                 <MapPin
                   className="h-3.5 w-3.5 text-accent"
                   strokeWidth={1.7}
@@ -127,22 +112,19 @@ export function Hero() {
                 />
                 NHPSD, Douala
               </span>
-              <span className="hidden h-3 w-px bg-line-strong lg:block" />
               <Link
                 href="/work/faucon"
-                className="group inline-flex items-center gap-2 text-[11px] text-muted transition-colors hover:text-accent"
+                aria-label="Faucon case study"
+                className="label inline-flex min-h-[44px] items-center gap-2 text-muted transition-colors duration-150 hover:text-accent"
               >
                 <Radar
                   className="h-3.5 w-3.5 text-accent"
                   strokeWidth={1.7}
                   aria-hidden="true"
                 />
-                Live
-                <span className="font-medium text-ink transition-colors group-hover:text-accent">
-                  Faucon
-                </span>
+                Faucon
                 <ArrowUpRight
-                  className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5"
                   strokeWidth={1.8}
                   aria-hidden="true"
                 />
@@ -151,23 +133,41 @@ export function Hero() {
           </div>
 
           <div
-            className="rise relative"
-            style={{ animationDelay: "300ms" }}
+            className="hero-in relative"
+            style={{ "--d": "140ms" } as CSSProperties}
           >
-            <ProfilePlate hasPortrait={hasPortrait} />
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mx-auto mt-10 flex w-fit items-center gap-2 text-[11px] text-faint transition-colors hover:text-accent"
-            >
-              Connect on LinkedIn
-              <ArrowUpRight
-                className="h-3.5 w-3.5"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </a>
+            <div className="hud-frame">
+              <div className="hud-frame-inner relative aspect-[1/0.94] sm:aspect-[5/4] lg:aspect-auto lg:h-[500px] xl:h-[544px]">
+                <HeroScene />
+
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="label inline-flex items-center gap-2 text-accent">
+                      <span
+                        aria-hidden="true"
+                        className="relative block h-3 w-3 before:absolute before:left-0 before:top-0 before:h-2 before:w-2 before:border-l before:border-t before:border-accent after:absolute after:bottom-0 after:right-0 after:h-2 after:w-2 after:border-b after:border-r after:border-accent"
+                      />
+                      Faucon pipeline
+                    </span>
+                    <span className="label text-right text-muted">
+                      Douala · 04°03′N 09°42′E
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-line pt-4">
+                    <span className="label text-ink">ESP32-C3</span>
+                    <span aria-hidden="true" className="label text-accent">
+                      →
+                    </span>
+                    <span className="label text-ink">MQTT</span>
+                    <span aria-hidden="true" className="label text-accent">
+                      →
+                    </span>
+                    <span className="label text-ink">control tower</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

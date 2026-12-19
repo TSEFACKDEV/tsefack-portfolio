@@ -1,11 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { frNavigation, frProfile } from "@/lib/content-fr";
-import { ThemeToggle } from "../theme-toggle";
 
 type FrHeaderProps = {
   /** When true the nav links are same-page anchors (pillar page). */
@@ -16,12 +14,6 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -66,50 +58,48 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
 
   return (
     <>
-      <motion.div
+      <div
         aria-hidden="true"
-        style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-accent"
+        className="scroll-progress fixed inset-x-0 top-0 z-[70] h-px bg-accent"
       />
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ease-[var(--ease-out)] ${
           scrolled
-            ? "border-b border-line bg-bg/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            ? "border-line bg-bg/90 backdrop-blur-md"
+            : "border-transparent bg-transparent"
         }`}
       >
-        <div className="shell flex h-[74px] items-center justify-between gap-6">
+        <div className="shell flex h-[72px] items-center justify-between gap-4">
           <Link
             href="/fr"
-            className="group flex items-center gap-3"
-            aria-label="Calvin Klein Tsefack — retour en haut"
+            className="group flex min-h-[44px] items-center gap-3"
           >
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-line-strong bg-surface">
-              <span className="font-serif text-[15px] leading-none tracking-[0.02em] text-ink">
-                TCK
-              </span>
-              <span className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/5" />
+            <span className="grid h-10 w-10 place-items-center border border-accent-line bg-surface font-display text-[13px] font-semibold leading-none tracking-[0.02em] text-accent transition-colors duration-150 group-hover:border-accent">
+              TCK
             </span>
             <span className="hidden sm:block">
-              <span className="block text-[13px] font-semibold leading-tight tracking-tight text-ink">
+              <span className="block font-display text-[13px] font-semibold leading-tight tracking-[0.01em] text-ink">
                 Calvin Klein Tsefack
               </span>
-              <span className="label mt-1 block text-[9px] text-faint">
+              <span className="label mt-1 block text-faint">
                 Développeur fullstack
               </span>
             </span>
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
+          <nav
+            aria-label="Navigation principale"
+            className="hidden items-center gap-6 md:flex lg:gap-7"
+          >
             {frNavigation.map((item) => (
               <a
                 key={item.id}
                 href={hrefFor(item.id)}
                 data-active={active === item.id}
-                className="nav-link group relative text-[13px] font-medium tracking-tight"
+                className="nav-link inline-flex min-h-[44px] items-center gap-1.5 font-display text-[13px] font-medium tracking-[0.01em]"
               >
-                <span className="mr-1.5 font-mono text-[9px] text-faint">
+                <span className="tabular text-[11px] text-faint">
                   {item.index}
                 </span>
                 {item.label}
@@ -117,23 +107,23 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               href="/"
               hrefLang="en"
-              className="hidden rounded-full border border-line px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+              className="hidden min-h-[44px] min-w-[44px] items-center justify-center border border-line px-3 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:inline-flex"
             >
               EN
             </Link>
-            <ThemeToggle />
             <a
               href={hrefFor("contact")}
-              className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[12px] font-semibold tracking-tight text-bg transition-all duration-300 hover:gap-3 sm:inline-flex dark:bg-accent dark:text-accent-contrast"
+              className="btn-primary btn-sm hidden sm:inline-flex"
             >
               Me contacter
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={2}
+                className="arrow h-3.5 w-3.5"
+                strokeWidth={1.8}
+                aria-hidden="true"
               />
             </a>
             <button
@@ -142,7 +132,7 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
               aria-expanded={open}
               aria-controls="mobile-menu-fr"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-bg-soft md:hidden"
+              className="grid h-11 w-11 place-items-center border border-line bg-surface/60 text-ink transition-colors duration-150 hover:border-accent-line md:hidden"
             >
               {open ? (
                 <X className="h-4 w-4" strokeWidth={1.8} />
@@ -154,67 +144,68 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             id="mobile-menu-fr"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-bg pt-[74px] md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu du site"
+            className="mobile-menu fixed inset-0 z-40 flex flex-col bg-bg md:hidden"
           >
-            <div className="shell flex flex-1 flex-col justify-between overflow-y-auto py-10">
-              <nav aria-label="Menu mobile" className="flex flex-col">
+            <div className="shell flex flex-1 flex-col justify-between overflow-y-auto pb-10 pt-[96px]">
+              <nav
+                aria-label="Menu mobile"
+                className="flex flex-col border-t border-line"
+              >
                 {frNavigation.map((item, index) => (
-                  <motion.a
+                  <a
                     key={item.id}
                     href={hrefFor(item.id)}
                     onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: 0.06 + index * 0.05,
-                      duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group flex items-baseline justify-between border-b border-line py-5"
+                    style={{ "--i": index } as CSSProperties}
+                    className="mobile-menu-item group flex min-h-[64px] items-center justify-between border-b border-line py-4"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="label text-[9px] text-faint">
+                      <span className="label tabular text-faint">
                         {item.index}
                       </span>
-                      <span className="font-serif text-4xl tracking-tight text-ink">
+                      <span className="font-display text-[1.75rem] font-semibold leading-none tracking-[-0.02em] text-ink transition-colors duration-150 group-hover:text-accent">
                         {item.label}
                       </span>
                     </span>
                     <ArrowUpRight
-                      className="h-5 w-5 text-faint transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                      strokeWidth={1.5}
+                      className="h-5 w-5 text-faint transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
                     />
-                  </motion.a>
+                  </a>
                 ))}
               </nav>
 
-              <div className="mt-12 flex flex-col gap-4">
+              <div className="mt-10 flex flex-col gap-2">
                 <a
                   href={`mailto:${frProfile.email}`}
-                  className="text-[13px] font-semibold text-ink"
+                  className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-ink transition-colors duration-150 hover:text-accent"
                 >
                   {frProfile.email}
                 </a>
-                <div className="flex items-center gap-4 text-[11px] text-muted">
-                  <Link href="/" hrefLang="en" className="link-underline">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted">
+                  <Link
+                    href="/"
+                    hrefLang="en"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-accent"
+                  >
                     English version
                   </Link>
-                  <span className="text-faint">·</span>
+                  <span aria-hidden="true" className="text-faint">
+                    ·
+                  </span>
                   <span>Douala, Cameroun</span>
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   );
 }

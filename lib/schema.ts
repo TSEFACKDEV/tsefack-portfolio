@@ -109,6 +109,6 @@ export const personSchemaFr = {
 };
 
 export const viewportTheme = [
-  { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
-  { media: "(prefers-color-scheme: dark)", color: "#06111f" },
+  { media: "(prefers-color-scheme: light)", color: "#05080d" },
+  { media: "(prefers-color-scheme: dark)", color: "#05080d" },
 ] as const;

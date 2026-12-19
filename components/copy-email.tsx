@@ -22,12 +22,12 @@ export function CopyEmail() {
       type="button"
       onClick={copy}
       aria-label={copied ? "Email address copied" : "Copy email address"}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white/60 transition-colors hover:border-white/35 hover:text-white"
+      className="inline-flex h-11 w-11 items-center justify-center border border-line-strong bg-bg-soft text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent"
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-[#d8b878]" strokeWidth={2} />
+        <Check className="h-4 w-4 text-accent" strokeWidth={2} />
       ) : (
-        <Copy className="h-3.5 w-3.5" strokeWidth={1.6} />
+        <Copy className="h-4 w-4" strokeWidth={1.6} />
       )}
       <span aria-live="polite" className="sr-only">
         {copied ? "Email copied to clipboard" : ""}

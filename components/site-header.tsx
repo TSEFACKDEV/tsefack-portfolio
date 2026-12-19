@@ -1,11 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { navigation, profile } from "@/lib/content";
-import { ThemeToggle } from "./theme-toggle";
 
 const socials = [
   { label: "LinkedIn", href: profile.linkedin },
@@ -17,12 +15,6 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -64,36 +56,31 @@ export function SiteHeader() {
 
   return (
     <>
-      <motion.div
+      <div
         aria-hidden="true"
-        style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-accent"
+        className="scroll-progress fixed inset-x-0 top-0 z-[70] h-px bg-accent"
       />
 
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ease-[var(--ease-out)] ${
           scrolled
-            ? "border-b border-line bg-bg/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent"
+            ? "border-line bg-bg/90 backdrop-blur-md"
+            : "border-transparent bg-transparent"
         }`}
       >
-        <div className="shell flex h-[74px] items-center justify-between gap-6">
+        <div className="shell flex h-[72px] items-center justify-between gap-4">
           <a
             href="#top"
-            className="group flex items-center gap-3"
-            aria-label="Calvin Klein Tsefack — back to top"
+            className="group flex min-h-[44px] items-center gap-3"
           >
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-line-strong bg-surface">
-              <span className="font-serif text-[15px] leading-none tracking-[0.02em] text-ink">
-                TCK
-              </span>
-              <span className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/5" />
+            <span className="grid h-10 w-10 place-items-center border border-accent-line bg-surface font-display text-[13px] font-semibold leading-none tracking-[0.02em] text-accent transition-colors duration-150 group-hover:border-accent">
+              TCK
             </span>
             <span className="hidden sm:block">
-              <span className="block text-[13px] font-semibold leading-tight tracking-tight text-ink">
+              <span className="block font-display text-[13px] font-semibold leading-tight tracking-[0.01em] text-ink">
                 Calvin Klein Tsefack
               </span>
-              <span className="label mt-1 block text-[9px] text-faint">
+              <span className="label mt-1 block text-faint">
                 Fullstack Developer
               </span>
             </span>
@@ -101,16 +88,16 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-8 md:flex"
+            className="hidden items-center gap-6 md:flex lg:gap-8"
           >
             {navigation.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 data-active={active === item.id}
-                className="nav-link group relative text-[13px] font-medium tracking-tight"
+                className="nav-link inline-flex min-h-[44px] items-center gap-1.5 font-display text-[13px] font-medium tracking-[0.01em]"
               >
-                <span className="mr-1.5 font-mono text-[9px] text-faint">
+                <span className="tabular text-[11px] text-faint">
                   {item.index}
                 </span>
                 {item.label}
@@ -118,23 +105,20 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link
               href="/fr"
               hrefLang="fr"
-              className="hidden rounded-full border border-line px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:border-accent hover:text-accent sm:inline-flex"
+              className="hidden min-h-[44px] min-w-[44px] items-center justify-center border border-line px-3 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:inline-flex"
             >
               FR
             </Link>
-            <ThemeToggle />
-            <a
-              href="#contact"
-              className="group hidden items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[12px] font-semibold tracking-tight text-bg transition-all duration-300 hover:gap-3 sm:inline-flex dark:bg-accent dark:text-accent-contrast"
-            >
+            <a href="#contact" className="btn-primary btn-sm hidden sm:inline-flex">
               Let&apos;s talk
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={2}
+                className="arrow h-3.5 w-3.5"
+                strokeWidth={1.8}
+                aria-hidden="true"
               />
             </a>
             <button
@@ -143,7 +127,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-bg-soft md:hidden"
+              className="grid h-11 w-11 place-items-center border border-line bg-surface/60 text-ink transition-colors duration-150 hover:border-accent-line md:hidden"
             >
               {open ? (
                 <X className="h-4 w-4" strokeWidth={1.8} />
@@ -155,51 +139,44 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-bg pt-[74px] md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="mobile-menu fixed inset-0 z-40 flex flex-col bg-bg md:hidden"
           >
-            <div className="shell flex flex-1 flex-col justify-between overflow-y-auto py-10">
-              <nav aria-label="Mobile" className="flex flex-col">
+            <div className="shell flex flex-1 flex-col justify-between overflow-y-auto pb-10 pt-[96px]">
+              <nav aria-label="Mobile" className="flex flex-col border-t border-line">
                 {navigation.map((item, index) => (
-                  <motion.a
+                  <a
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: 0.06 + index * 0.05,
-                      duration: 0.5,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="group flex items-baseline justify-between border-b border-line py-5"
+                    style={{ "--i": index } as CSSProperties}
+                    className="mobile-menu-item group flex min-h-[64px] items-center justify-between border-b border-line py-4"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="label text-[9px] text-faint">
+                      <span className="label tabular text-faint">
                         {item.index}
                       </span>
-                      <span className="font-serif text-4xl tracking-tight text-ink">
+                      <span className="font-display text-[1.75rem] font-semibold leading-none tracking-[-0.02em] text-ink transition-colors duration-150 group-hover:text-accent">
                         {item.label}
                       </span>
                     </span>
                     <ArrowUpRight
-                      className="h-5 w-5 text-faint transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-                      strokeWidth={1.5}
+                      className="h-5 w-5 text-faint transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
                     />
-                  </motion.a>
+                  </a>
                 ))}
               </nav>
 
-              <div className="mt-12">
-                <p className="label text-[9px] text-faint">Elsewhere</p>
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+              <div className="mt-10">
+                <p className="label text-faint">Elsewhere</p>
+                <div className="mt-2 flex flex-wrap gap-x-6">
                   {socials.map((social) => (
                     <a
                       key={social.label}
@@ -210,20 +187,19 @@ export function SiteHeader() {
                           ? "noopener noreferrer"
                           : undefined
                       }
-                      className="link-underline text-[14px] text-muted"
+                      className="inline-flex min-h-[44px] items-center text-[14px] text-muted transition-colors duration-150 hover:text-accent"
                     >
                       {social.label}
                     </a>
                   ))}
                 </div>
-                <p className="mt-8 text-[12px] text-faint">
+                <p className="label mt-3 text-faint">
                   {profile.location} · {profile.timezone}
                 </p>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </>
   );
 }

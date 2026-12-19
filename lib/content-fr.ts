@@ -82,7 +82,6 @@ export const frProjects: FrProject[] = [
     description:
       "Plateforme de suivi de flotte en temps réel : firmware ESP32-C3, pipeline MQTT et Socket.IO, tour de contrôle Next.js et application mobile Expo. Déployée et utilisée en conditions réelles.",
     stack: ["ESP32-C3", "MQTT", "Socket.IO", "Next.js", "Expo"],
-    live: "https://faucon.169.58.69.36.sslip.io/",
   },
   {
     slug: "locatcam",

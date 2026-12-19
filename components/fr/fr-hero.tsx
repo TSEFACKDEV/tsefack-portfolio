@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type FrHeroProps = {
   eyebrow: string;
@@ -12,34 +12,52 @@ export function FrHero({ eyebrow, title, lead, meta, children }: FrHeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:pb-24 lg:pt-40"
+      className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-20 lg:pt-36"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 grid-paper opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
-        <div className="absolute -right-[10%] -top-[20%] h-[520px] w-[520px] animate-drift rounded-full bg-[radial-gradient(circle_at_center,var(--glow),transparent_66%)] blur-2xl" />
-        <div className="absolute -left-24 top-1/2 h-[260px] w-[260px] rounded-full bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_70%)] blur-2xl" />
+        <div className="absolute inset-0 grid-bg [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
+        <div className="absolute -right-40 top-24 hidden h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle_at_center,var(--accent-soft),transparent_64%)] lg:block" />
       </div>
 
       <div className="shell relative">
-        <div className="rise flex flex-wrap items-center gap-x-4 gap-y-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-            <span className="label text-[8.5px] text-muted">{eyebrow}</span>
-          </span>
-          {meta && <span className="label text-[8.5px] text-faint">{meta}</span>}
+        <div className="max-w-4xl">
+          <div
+            className="hero-in flex flex-wrap items-center gap-x-4 gap-y-3"
+            style={{ "--d": "40ms" } as CSSProperties}
+          >
+            <span className="hud-chip min-h-[32px]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rotate-45 bg-accent shadow-[0_0_8px_var(--accent-glow)]"
+              />
+              {eyebrow}
+            </span>
+            {meta && <span className="label text-faint">{meta}</span>}
+          </div>
+
+          <h1
+            className="hero-in mt-7 font-display text-[clamp(2.8rem,6.6vw,5.2rem)] font-semibold leading-[0.94] tracking-[-0.03em] text-ink"
+            style={{ "--d": "100ms" } as CSSProperties}
+          >
+            {title}
+          </h1>
+
+          <p
+            className="hero-in mt-7 max-w-2xl text-base leading-[1.8] text-muted sm:text-[17px]"
+            style={{ "--d": "180ms" } as CSSProperties}
+          >
+            {lead}
+          </p>
+
+          {children && (
+            <div
+              className="hero-in mt-9 flex flex-wrap items-center gap-3"
+              style={{ "--d": "260ms" } as CSSProperties}
+            >
+              {children}
+            </div>
+          )}
         </div>
-
-        <h1 className="rise mt-7 max-w-4xl font-serif text-[clamp(2.9rem,6.6vw,5.2rem)] leading-[0.94] tracking-[-0.02em] text-ink">
-          {title}
-        </h1>
-
-        <p className="rise mt-7 max-w-2xl text-[15px] leading-[1.8] text-muted sm:text-base">
-          {lead}
-        </p>
-
-        {children && (
-          <div className="rise mt-9 flex flex-wrap items-center gap-3">{children}</div>
-        )}
       </div>
     </section>
   );

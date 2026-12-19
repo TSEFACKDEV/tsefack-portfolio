@@ -202,7 +202,7 @@ export default function FullstackPage() {
         title={
           <>
             Développeur fullstack{" "}
-            <span className="italic text-accent">au Cameroun</span>.
+            <span className="text-accent">au Cameroun</span>.
           </>
         }
         lead={
@@ -213,62 +213,56 @@ export default function FullstackPage() {
           </>
         }
       >
-        <a
-          href="#contact"
-          className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-bg transition-all duration-300 hover:gap-3.5 dark:bg-accent dark:text-accent-contrast"
-        >
+        <a href="#contact" className="btn-primary btn-lg">
           Discuter d&apos;un projet
           <ArrowDownRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+            className="arrow h-4 w-4"
             strokeWidth={1.8}
             aria-hidden="true"
           />
         </a>
-        <Link
-          href="/fr/devops-cameroun"
-          className="group inline-flex items-center gap-2.5 rounded-full border border-line-strong px-6 py-3.5 text-[12.5px] font-semibold tracking-tight text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
-        >
+        <Link href="/fr/devops-cameroun" className="btn-ghost btn-lg">
           Voir l&apos;offre DevOps
           <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="arrow h-4 w-4"
             strokeWidth={1.8}
             aria-hidden="true"
           />
         </Link>
       </FrHero>
 
-      <section id="services" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="services" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="01"
             eyebrow="Ce que je livre"
             title={
               <>
-                Du frontend au <span className="italic text-accent">serveur</span>.
+                Du frontend au <span className="text-accent">serveur</span>.
               </>
             }
             description="Une seule personne pour couvrir toute la chaîne, ou un renfort sur la partie qui bloque."
           />
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Reveal key={service.title} delay={index * 0.06}>
-                  <article className="card-lift flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
-                    <span className="grid h-10 w-10 place-items-center rounded-full border border-line-strong bg-bg text-accent">
+                <Reveal key={service.title} delay={index * 0.06} className="bg-surface">
+                  <article className="flex h-full flex-col p-6 sm:p-7">
+                    <span className="icon-box">
                       <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-5 text-[17px] font-semibold leading-tight tracking-tight text-ink">
+                    <h3 className="mt-5 font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] text-ink">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
+                    <p className="mt-2.5 text-base leading-[1.7] text-muted">
                       {service.description}
                     </p>
                     <ul className="mt-5 space-y-2 border-t border-line pt-4">
                       {service.points.map((point) => (
-                        <li key={point} className="flex gap-2.5 text-[11.5px] leading-snug text-muted">
-                          <Check className="mt-0.5 h-3 w-3 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
+                        <li key={point} className="flex gap-2.5 text-[15px] leading-snug text-muted">
+                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
                           {point}
                         </li>
                       ))}
@@ -281,14 +275,14 @@ export default function FullstackPage() {
         </div>
       </section>
 
-      <section id="stack" className="py-24 sm:py-28">
+      <section id="stack" className="py-20 sm:py-28">
         <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <span className="label text-accent">02</span>
-            <h2 className="mt-5 font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.015em] text-ink">
-              Une stack <span className="italic text-accent">éprouvée</span>.
+            <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink">
+              Une stack <span className="text-accent">éprouvée</span>.
             </h2>
-            <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted">
+            <p className="mt-5 max-w-md text-base leading-[1.8] text-muted">
               TypeScript de bout en bout quand c&apos;est possible, C#/.NET quand le
               contexte l&apos;exige, et des outils simples qui tiennent en
               production. Pas de dépendance à la mode : des choix justifiés.
@@ -303,12 +297,12 @@ export default function FullstackPage() {
             <Link
               href="/work/faucon"
               hrefLang="en"
-              className="group mt-8 inline-flex items-center gap-2 text-[11.5px] font-semibold text-ink transition-colors hover:text-accent"
+              className="group mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink transition-colors duration-150 hover:text-accent"
             >
               <Layers className="h-3.5 w-3.5 text-accent" strokeWidth={1.8} aria-hidden="true" />
               Voir une architecture complète : Faucon
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-150 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />
@@ -316,13 +310,13 @@ export default function FullstackPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2">
               {stack.map((group) => (
-                <div key={group.group} className="rounded-2xl border border-line bg-surface p-5">
-                  <p className="label text-[8px] text-accent">{group.group}</p>
+                <div key={group.group} className="h-full bg-surface p-5 sm:p-6">
+                  <p className="label text-accent">{group.group}</p>
                   <ul className="mt-3 space-y-1.5">
                     {group.items.map((item) => (
-                      <li key={item} className="text-[12.5px] text-muted">
+                      <li key={item} className="text-[15px] text-muted">
                         {item}
                       </li>
                     ))}
@@ -334,30 +328,30 @@ export default function FullstackPage() {
         </div>
       </section>
 
-      <section id="methode" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="methode" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="03"
             eyebrow="Méthode"
             title={
               <>
-                Quatre étapes, <span className="italic text-accent">zéro surprise</span>.
+                Quatre étapes, <span className="text-accent">zéro surprise</span>.
               </>
             }
             description="Un cadre simple pour garder le produit, le budget et le calendrier sous contrôle."
           />
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((item, index) => (
-              <Reveal key={item.step} delay={index * 0.06}>
-                <div className="relative h-full rounded-2xl border border-line bg-surface p-6">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-accent">
+              <Reveal key={item.step} delay={index * 0.06} className="bg-surface">
+                <div className="relative h-full p-6 sm:p-7">
+                  <span className="label tabular text-accent">
                     {item.step}
                   </span>
-                  <h3 className="mt-4 text-[15px] font-semibold tracking-tight text-ink">
+                  <h3 className="mt-4 font-display text-[20px] font-semibold leading-tight tracking-[-0.015em] text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{item.text}</p>
+                  <p className="mt-2 text-base leading-[1.7] text-muted">{item.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -365,15 +359,15 @@ export default function FullstackPage() {
         </div>
       </section>
 
-      <section id="pourquoi" className="py-24 sm:py-28">
+      <section id="pourquoi" className="py-20 sm:py-28">
         <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
             <span className="label text-accent">04</span>
-            <h2 className="mt-5 font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] leading-[1.02] tracking-[-0.015em] text-ink">
-              Pourquoi un développeur fullstack <span className="italic text-accent">au Cameroun</span> ?
+            <h2 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink">
+              Pourquoi un développeur fullstack <span className="text-accent">au Cameroun</span> ?
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="space-y-5 text-[14px] leading-[1.85] text-muted">
+          <Reveal delay={0.1} className="space-y-5 text-base leading-[1.85] text-muted">
             <p>
               Un développeur fullstack basé à Douala comprend le contexte local :
               les moyens de paiement mobile, la qualité variable de la connexion,
@@ -406,14 +400,14 @@ export default function FullstackPage() {
         </div>
       </section>
 
-      <section id="faq" className="border-y border-line bg-bg-soft/40 py-24 sm:py-28">
+      <section id="faq" className="border-y border-line bg-bg-soft/40 py-20 sm:py-28">
         <div className="shell">
           <SectionHeading
             index="05"
             eyebrow="Questions fréquentes"
             title={
               <>
-                Avant de <span className="italic text-accent">commencer</span>.
+                Avant de <span className="text-accent">commencer</span>.
               </>
             }
             description="Collaboration, technologies et attentes concrètes."

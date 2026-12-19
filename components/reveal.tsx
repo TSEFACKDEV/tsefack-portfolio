@@ -1,36 +1,22 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  /** Kept for call-site compatibility; stagger is intentionally not applied. */
   delay?: number;
   y?: number;
   duration?: number;
   once?: boolean;
 };
 
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 22,
-  duration = 0.85,
-  once = true,
-}: RevealProps) {
-  const reduce = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-70px" }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+/**
+ * Progressive reveal with no JavaScript and no hidden initial state.
+ *
+ * Browsers that support CSS scroll-driven animations fade the block in as it
+ * enters the viewport; every other browser (and `prefers-reduced-motion`)
+ * simply shows the content. Nothing can stay invisible if the JS fails.
+ */
+export function Reveal({ children, className = "" }: RevealProps) {
+  return <div className={`view-reveal ${className}`}>{children}</div>;
 }

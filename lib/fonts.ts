@@ -1,25 +1,28 @@
-import { Instrument_Serif, JetBrains_Mono, Manrope } from "next/font/google";
+import { Chakra_Petch, Sora } from "next/font/google";
 
-export const manrope = Manrope({
+/**
+ * Two families only:
+ * - Chakra Petch: display, labels, telemetry figures.
+ * - Sora: body copy.
+ */
+export const chakraPetch = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["500", "600"],
+  variable: "--font-chakra",
   display: "swap",
 });
 
-export const instrumentSerif = Instrument_Serif({
+export const sora = Sora({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  variable: "--font-sora",
   display: "swap",
 });
 
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+export const fontClassName = `${chakraPetch.variable} ${sora.variable}`;
 
-export const fontClassName = `${manrope.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`;
-
-export const themeScript = `(function(){try{var stored=localStorage.getItem("theme");var dark=stored?stored==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;var root=document.documentElement;root.classList.toggle("dark",dark);root.style.colorScheme=dark?"dark":"light";}catch(e){}})();`;
+/**
+ * The site is dark-only. The boot script marks the document as scripted
+ * (used by CSS-only reveals) and locks the colour scheme; it never stores a
+ * theme preference anymore.
+ */
+export const themeScript = `(function(){try{var d=document.documentElement;d.classList.add("js");d.style.colorScheme="dark";}catch(e){}})();`;

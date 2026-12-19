@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portfolio of Calvin Klein Tsefack, fullstack developer and software engineering student based in Douala, Cameroon.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f4ef",
-    theme_color: "#0b1f3a",
+    background_color: "#05080d",
+    theme_color: "#05080d",
     icons: [
       {
         src: "/icon.svg",

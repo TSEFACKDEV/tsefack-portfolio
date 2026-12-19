@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, LogOut } from "lucide-react";
 import { logoutAction } from "@/app/(en)/admin/actions";
 import { storageMode } from "@/lib/projects";
-import { ThemeToggle } from "../theme-toggle";
 
 export function StudioHeader() {
   const mode = storageMode();
@@ -58,7 +57,6 @@ export function StudioHeader() {
             />
           </Link>
 
-          <ThemeToggle />
 
           <form action={logoutAction}>
             <button

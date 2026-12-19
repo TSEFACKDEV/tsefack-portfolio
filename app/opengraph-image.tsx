@@ -13,11 +13,12 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          backgroundColor: "#071626",
+          backgroundColor: "#05080d",
           backgroundImage:
-            "radial-gradient(circle at 82% 8%, rgba(84, 146, 210, 0.35), transparent 55%), radial-gradient(circle at 8% 100%, rgba(216, 184, 120, 0.14), transparent 50%)",
+            "radial-gradient(circle at 84% 10%, rgba(63, 224, 255, 0.14), transparent 52%), linear-gradient(to right, rgba(125, 225, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(125, 225, 255, 0.05) 1px, transparent 1px)",
+          backgroundSize: "100% 100%, 54px 54px, 54px 54px",
           padding: "52px",
-          color: "#f6f4ef",
+          color: "#e6f1fa",
         }}
       >
         <div
@@ -27,12 +28,10 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
             width: "100%",
             height: "100%",
-            border: "1px solid rgba(255,255,255,0.14)",
-            borderRadius: "24px",
-            padding: "48px 56px",
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-            backgroundSize: "54px 54px",
+            border: "1px solid rgba(125, 225, 255, 0.22)",
+            borderRadius: "0px",
+            padding: "46px 54px",
+            backgroundColor: "rgba(11, 17, 24, 0.72)",
           }}
         >
           <div
@@ -40,21 +39,32 @@ export default function OpenGraphImage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              fontSize: 17,
-              letterSpacing: "0.22em",
+              fontSize: 20,
+              letterSpacing: "0.02em",
             }}
           >
-            <div style={{ display: "flex", color: "#d8b878" }}>
-              TCK — PORTFOLIO / 2026
+            <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: 48,
+                  height: 48,
+                  border: "1px solid rgba(63, 224, 255, 0.5)",
+                  color: "#3fe0ff",
+                  fontSize: 18,
+                  fontWeight: 700,
+                }}
+              >
+                TCK
+              </div>
+              <div style={{ display: "flex", color: "#93a8bc" }}>
+                Portfolio / 2026
+              </div>
             </div>
-            <div
-              style={{
-                display: "flex",
-                color: "rgba(255,255,255,0.45)",
-                fontSize: 14,
-              }}
-            >
-              DOUALA · CAMEROON · GMT+1
+            <div style={{ display: "flex", color: "#6c8196", fontSize: 18 }}>
+              Douala · Cameroon · GMT+1
             </div>
           </div>
 
@@ -62,10 +72,10 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                fontSize: 82,
-                lineHeight: 1,
+                fontSize: 86,
+                lineHeight: 0.96,
                 fontWeight: 700,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.03em",
               }}
             >
               Calvin Klein
@@ -73,11 +83,11 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                fontSize: 82,
-                lineHeight: 1.06,
-                fontStyle: "italic",
-                letterSpacing: "-0.025em",
-                color: "#d8b878",
+                fontSize: 86,
+                lineHeight: 1.02,
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                color: "#3fe0ff",
               }}
             >
               Tsefack
@@ -85,10 +95,10 @@ export default function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                marginTop: 26,
-                fontSize: 24,
-                color: "rgba(255,255,255,0.62)",
-                letterSpacing: "0.01em",
+                marginTop: 28,
+                fontSize: 26,
+                color: "#93a8bc",
+                letterSpacing: "0",
               }}
             >
               Fullstack Developer · Software Engineering Student
@@ -100,17 +110,19 @@ export default function OpenGraphImage() {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              borderTop: "1px solid rgba(255,255,255,0.13)",
+              borderTop: "1px solid rgba(125, 225, 255, 0.18)",
               paddingTop: 22,
-              fontSize: 15,
-              color: "rgba(255,255,255,0.45)",
-              letterSpacing: "0.04em",
+              fontSize: 18,
+              color: "#6c8196",
+              letterSpacing: "0.01em",
             }}
           >
             <div style={{ display: "flex" }}>
               TypeScript · React · Next.js · Node.js · PostgreSQL
             </div>
-            <div style={{ display: "flex" }}>linkedin.com/in/calvin-klein-tsefack</div>
+            <div style={{ display: "flex" }}>
+              linkedin.com/in/calvin-klein-tsefack
+            </div>
           </div>
         </div>
       </div>
