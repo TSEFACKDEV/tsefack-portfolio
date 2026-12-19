@@ -65,13 +65,13 @@ export async function generateMetadata({
       url: `/work/${project.slug}`,
       images: image
         ? [{ url: image, alt: project.imageAlt ?? project.title }]
-        : [{ url: `${profile.siteUrl}/opengraph-image`, alt: project.title }],
+        : [{ url: `${profile.siteUrl}/og-image-en.png`, alt: project.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} — ${project.subtitle}`,
       description: project.description,
-      images: image ? [image] : [`${profile.siteUrl}/opengraph-image`],
+      images: image ? [image] : [`${profile.siteUrl}/og-image-en.png`],
     },
   };
 }

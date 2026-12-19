@@ -49,6 +49,14 @@ export const metadata: Metadata = {
     title,
     description:
       "Automatisation, conteneurisation et exploitation de services au Cameroun. CI/CD, Docker, Linux, temps réel.",
+    images: [
+      {
+        url: "/og-image-fr.png",
+        width: 1200,
+        height: 630,
+        alt: "Calvin Klein Tsefack — développeur fullstack et ingénieur logiciel à Douala, Cameroun",
+      },
+    ],
   },
 };
 

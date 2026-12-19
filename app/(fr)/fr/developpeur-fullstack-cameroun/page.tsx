@@ -48,6 +48,14 @@ export const metadata: Metadata = {
     title,
     description:
       "Sites, applications web et mobiles, API et backends robustes. Développeur fullstack basé à Douala, Cameroun.",
+    images: [
+      {
+        url: "/og-image-fr.png",
+        width: 1200,
+        height: 630,
+        alt: "Calvin Klein Tsefack — développeur fullstack et ingénieur logiciel à Douala, Cameroun",
+      },
+    ],
   },
 };
 

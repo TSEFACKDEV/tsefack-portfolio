@@ -19,7 +19,7 @@ export const personSchemaEn = {
   url: profile.siteUrl,
   email: `mailto:${profile.email}`,
   telephone: profile.phone,
-  image: `${profile.siteUrl}/opengraph-image`,
+  image: `${profile.siteUrl}/portrait.jpg`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Douala",
@@ -69,7 +69,7 @@ export const personSchemaFr = {
   url: profile.siteUrl,
   email: `mailto:${profile.email}`,
   telephone: profile.phone,
-  image: `${profile.siteUrl}/opengraph-image`,
+  image: `${profile.siteUrl}/portrait.jpg`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Douala",

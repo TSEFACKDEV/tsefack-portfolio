@@ -52,12 +52,21 @@ export const metadata: Metadata = {
     siteName: `${profile.name} — Portfolio`,
     title: "Développeur fullstack et ingénieur logiciel au Cameroun",
     description: siteDescriptionFr,
+    images: [
+      {
+        url: "/og-image-fr.png",
+        width: 1200,
+        height: 630,
+        alt: "Calvin Klein Tsefack — développeur fullstack et ingénieur logiciel à Douala, Cameroun",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Développeur fullstack et ingénieur logiciel au Cameroun",
     description: siteDescriptionFr,
     creator: "@TSEFACKDEV",
+    images: ["/og-image-fr.png"],
   },
   robots: {
     index: true,

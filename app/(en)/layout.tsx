@@ -58,12 +58,21 @@ export const metadata: Metadata = {
     siteName: `${profile.name} — Portfolio`,
     title: "Calvin Klein Tsefack — Fullstack Developer",
     description: siteDescriptionEn,
+    images: [
+      {
+        url: "/og-image-en.png",
+        width: 1200,
+        height: 630,
+        alt: "Calvin Klein Tsefack — Fullstack Developer and Software Engineering Student, Douala, Cameroon",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Calvin Klein Tsefack — Fullstack Developer",
     description: siteDescriptionEn,
     creator: "@TSEFACKDEV",
+    images: ["/og-image-en.png"],
   },
   robots: {
     index: true,
