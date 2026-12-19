@@ -86,30 +86,40 @@ export function Experience() {
                       aria-hidden="true"
                     />
                     <p className="mt-4 font-display text-[24px] font-semibold leading-tight tracking-[-0.015em] text-ink">
-                      The full story, on one page.
+                      The full story, ATS-ready.
                     </p>
                     <p className="mt-2 text-[15px] leading-[1.65] text-muted">
                       A concise, print-ready CV covering education, projects and
                       technical skills.
                     </p>
-                    <a
-                      href="/cv.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary btn-sm mt-5"
-                    >
-                      <Download
-                        className="h-3.5 w-3.5"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                      Download CV
-                      <ArrowUpRight
-                        className="arrow h-3.5 w-3.5"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                    </a>
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <a
+                        href="/cv.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary btn-sm"
+                      >
+                        <Download
+                          className="h-3.5 w-3.5"
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                        Download CV
+                        <ArrowUpRight
+                          className="arrow h-3.5 w-3.5"
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                      </a>
+                      <a
+                        href="/cv-fr.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-ghost btn-sm"
+                      >
+                        CV français
+                      </a>
+                    </div>
                   </div>
                 </div>
               </Reveal>

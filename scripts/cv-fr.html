@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Calvin Klein Tsefack" />
+    <meta
+      name="description"
+      content="CV compatible ATS de Calvin Klein Tsefack, développeur fullstack et étudiant en génie logiciel en dernière année."
+    />
+    <title>Calvin Klein Tsefack — CV Développeur Fullstack</title>
+    <style>
+      :root {
+        --ink: #17211f;
+        --muted: #3d4a47;
+        --soft: #52605c;
+        --accent: #0e4a43;
+        --gold: #a8732a;
+        --wash: #f2f7f5;
+        --rule: #cfdcd8;
+        --paper: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      @page {
+        size: A4;
+        margin: 8.5mm 13mm 8.5mm;
+      }
+
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+        font-size: 9.3pt;
+        line-height: 1.36;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Header */
+      .header {
+        background: var(--wash);
+        border-left: 3.5pt solid var(--accent);
+        padding: 8.5pt 12pt 8pt;
+        margin-bottom: 2pt;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+        font-size: 26pt;
+        line-height: 1.02;
+        font-weight: 700;
+        letter-spacing: -0.012em;
+        color: var(--ink);
+      }
+
+      h1 span {
+        color: var(--accent);
+      }
+
+      .headline {
+        margin: 5pt 0 0;
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        line-height: 1.35;
+      }
+
+      .contact {
+        margin: 6pt 0 0;
+        font-size: 8.7pt;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .contact a {
+        color: var(--muted);
+      }
+
+      .contact span {
+        white-space: nowrap;
+      }
+
+      .sep {
+        color: var(--gold);
+        padding: 0 1pt;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 8pt;
+      }
+
+      h2 {
+        margin: 0 0 4pt;
+        padding-bottom: 2.5pt;
+        border-bottom: 1pt solid var(--rule);
+        font-size: 8.7pt;
+        line-height: 1.2;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--accent);
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h2::before {
+        content: "";
+        display: inline-block;
+        width: 11pt;
+        height: 2pt;
+        margin-right: 5pt;
+        vertical-align: 2pt;
+        background: var(--gold);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .summary {
+        font-size: 9.4pt;
+        line-height: 1.44;
+        color: var(--ink);
+      }
+
+      /* Skills */
+      .skills {
+        margin: 0;
+        background: var(--wash);
+        border-left: 2pt solid var(--rule);
+        padding: 7pt 9pt;
+      }
+
+      .skill-row {
+        margin: 0 0 2.4pt;
+        font-size: 8.9pt;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+
+      .skill-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .skill-row strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* Entries */
+      .entry {
+        margin: 0 0 5pt;
+        padding-left: 8pt;
+        border-left: 1.5pt solid var(--rule);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 9.9pt;
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .meta {
+        margin: 1pt 0 0;
+        font-size: 8.4pt;
+        line-height: 1.4;
+        color: var(--soft);
+      }
+
+      .meta strong {
+        color: var(--gold);
+        font-weight: 700;
+      }
+
+      .tech {
+        margin: 2.5pt 0 0;
+        font-size: 8.3pt;
+        line-height: 1.38;
+        color: var(--soft);
+      }
+
+      .tech strong {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      ul {
+        margin: 2.5pt 0 0;
+        padding-left: 12pt;
+      }
+
+      li {
+        margin: 0 0 1.2pt;
+        padding-left: 1pt;
+        font-size: 9.05pt;
+        line-height: 1.36;
+        color: var(--muted);
+      }
+
+      li:last-child {
+        margin-bottom: 0;
+      }
+
+      li::marker {
+        color: var(--gold);
+      }
+
+      /* Education / awards */
+      .compact-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .compact-list li {
+        margin: 0 0 3pt;
+        padding: 0 0 0 8pt;
+        border-left: 1.5pt solid var(--rule);
+        font-size: 9.1pt;
+        line-height: 1.38;
+        color: var(--muted);
+        break-inside: avoid;
+      }
+
+      .compact-list li:last-child {
+        margin-bottom: 0;
+      }
+
+      .compact-list strong {
+        color: var(--ink);
+      }
+
+      .additional {
+        margin: 3.5pt 0 0;
+        padding: 4pt 8pt;
+        background: var(--wash);
+        font-size: 8.6pt;
+        line-height: 1.4;
+        color: var(--soft);
+      }
+
+      .additional strong {
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1>Calvin Klein <span>Tsefack</span></h1>
+      <p class="headline">
+        Développeur Fullstack | Ingénieur logiciel en formation (dernière année)
+      </p>
+      <p class="contact">
+        Douala, Cameroun
+        <span class="sep">|</span>
+        <span>+237 653 360 437 / +237 688 632 690</span>
+        <span class="sep">|</span>
+        <a href="mailto:tsefackcalvinklein@gmail.com">tsefackcalvinklein@gmail.com</a>
+        <br />
+        <a href="https://www.linkedin.com/in/calvin-klein-tsefack-a30a5632b/"
+          >linkedin.com/in/calvin-klein-tsefack-a30a5632b</a
+        >
+        <span class="sep">|</span>
+        <a href="https://github.com/TSEFACKDEV">github.com/TSEFACKDEV</a>
+        <span class="sep">|</span>
+        <a href="https://tsefack.online">tsefack.online</a>
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Profil professionnel</h2>
+        <p class="summary">
+          Étudiant en dernière année de génie logiciel (niveau 5) à l'École
+          nationale supérieure polytechnique de Douala (ENSPD), major de
+          promotion en génie logiciel 3 (2024–2025), et développeur fullstack
+          avec une expérience pratique de TypeScript, C#/.NET et Flutter. Plus
+          de 12 produits web, mobiles et API conçus et livrés, dont un jeu de
+          cartes multijoueur en ligne, une PWA de gestion fiscale pour les
+          commerçants camerounais et une plateforme IoT de télémétrie de flotte.
+          Qualifié pour la phase nationale du Huawei ICT Competition 2026
+          (parcours Computing). Solide en React/Next.js, Node.js/Express,
+          ASP.NET Core, PostgreSQL et Linux/Docker, avec un intérêt croissant
+          pour les systèmes temps réel, l'infrastructure cloud et la conception
+          de produits accessibles.
+        </p>
+      </section>
+
+      <section>
+        <h2>Compétences techniques</h2>
+        <div class="skills">
+          <p class="skill-row">
+            <strong>Langages :</strong> TypeScript, JavaScript, C#, Python, Dart,
+            Rust, SQL, HTML5, CSS3
+          </p>
+          <p class="skill-row">
+            <strong>Frontend &amp; Mobile :</strong> React, Next.js, React
+            Native, Flutter, Tailwind CSS, Redux Toolkit, PWA, Service Worker,
+            IndexedDB
+          </p>
+          <p class="skill-row">
+            <strong>Backend &amp; API :</strong> Node.js, Express, ASP.NET Core,
+            FastAPI, REST APIs, Prisma ORM, EF Core, Zod, Socket.IO, MQTT,
+            WebSocket, WebRTC, Cloudflare Workers, Durable Objects
+          </p>
+          <p class="skill-row">
+            <strong>Bases de données :</strong> PostgreSQL, MySQL, MongoDB,
+            openGauss
+          </p>
+          <p class="skill-row">
+            <strong>DevOps &amp; Cloud :</strong> Linux (Ubuntu, OpenEuler),
+            Docker, Git, GitHub Actions, CI/CD, Vercel, Nginx, Cloudflare
+          </p>
+          <p class="skill-row">
+            <strong>Tests &amp; pratiques :</strong> Vitest, pytest, xUnit,
+            Agile/Scrum, UML, accessibilité, documentation technique
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Expérience professionnelle</h2>
+        <article class="entry">
+          <h3>Stagiaire académique — Conception logicielle &amp; digitalisation</h3>
+          <p class="meta">
+            <strong>Maisoft</strong> · 2025
+          </p>
+          <ul>
+            <li>
+              Intégration dans une équipe de développement professionnelle sur
+              des projets de conception logicielle et de digitalisation, en
+              méthode Agile/Scrum avec Trello et Git/GitHub.
+            </li>
+            <li>
+              Rédaction du rapport complet de stage d'ingénierie logicielle :
+              exigences, choix de conception et mise en œuvre.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Projets</h2>
+
+        <article class="entry">
+          <h3>Check! Games! — Développeur Fullstack &amp; Flutter</h3>
+          <p class="meta">
+            <strong>En ligne</strong> — application web et Android ·
+            github.com/TSEFACKDEV/check_games · 2026–aujourd'hui
+          </p>
+          <ul>
+            <li>
+              Développé le jeu de cartes camerounais (Macabo Noir, Cœur, Biscuit,
+              Arachide) en application Flutter multiplateforme pour Android et
+              le web mobile, avec moteur autoritaire côté hôte et mains privées
+              par joueur.
+            </li>
+            <li>
+              Mis en place un matchmaking mondial automatique sur un relais
+              WebSocket Cloudflare Worker et Durable Objects, sans code de salon
+              ni lien à partager.
+            </li>
+            <li>
+              Livré comptes joueurs, XP et niveaux, défis quotidiens, collection
+              de dos de cartes, classements mondiaux, appels audio/vidéo WebRTC
+              et tableau de bord admin KPI.
+            </li>
+            <li>
+              Couvert le moteur de jeu, le réseau, la reconnexion, le
+              matchmaking, la progression et l'interface par des tests
+              automatisés.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> Flutter, Dart, Cloudflare Workers,
+            Durable Objects, WebSocket, WebRTC, Nginx
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>FiscCam — Développeur Fullstack (équipe de 4)</h3>
+          <p class="meta">
+            <strong>En ligne :</strong> fiscam.vercel.app ·
+            github.com/eunicefelixtine/FiscCam · 2026–aujourd'hui
+          </p>
+          <ul>
+            <li>
+              Développé une PWA bilingue français/anglais avec Next.js, React et
+              TypeScript pour aider les commerçants camerounais à suivre leurs
+              obligations fiscales, paiements et justificatifs.
+            </li>
+            <li>
+              Pris en charge le simulateur IGS et la préparation de déclaration,
+              les ventes et dépenses hors ligne, les factures avec TVA 19,25 %,
+              l'aide guidée et l'annuaire des centres des impôts, ainsi que le
+              back-office de règles versionnées et de supervision.
+            </li>
+            <li>
+              Intégré 58 tests Vitest dans GitHub Actions avec vérification
+              TypeScript, build de production et analyse CodeQL.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> Next.js, TypeScript, React, Tailwind
+            CSS, Zod, PWA, IndexedDB, Vercel Blob, Vitest, GitHub Actions
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Faucon — Développeur Fullstack &amp; IoT</h3>
+          <p class="meta">
+            github.com/TSEFACKDEV/faucon-api · 2026
+          </p>
+          <ul>
+            <li>
+              Construit une plateforme complète de télémétrie de flotte :
+              firmware ESP32-C3 avec horloge GPS, journal local et modes de
+              report adaptatifs WORK/MOVE/STANDBY via MQTT.
+            </li>
+            <li>
+              Développé une API Express et Prisma : géofences, alertes,
+              commandes distantes signées HMAC et clés API propriétaire scopées
+              et révocables.
+            </li>
+            <li>
+              Livré une tour de contrôle Next.js temps réel (positions, replay
+              de trajets, géofences, alertes) et une application mobile Expo via
+              Socket.IO et MQTT.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> Next.js, React Native, Express,
+            Prisma, PostgreSQL, MQTT, Socket.IO, ESP32-C3
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>LocatCam — Développeur Fullstack</h3>
+          <p class="meta">
+            github.com/TSEFACKDEV/LocatCam_server · 2026
+          </p>
+          <ul>
+            <li>
+              Conçu une API .NET 10 ASP.NET Core en architecture propre, avec JWT
+              access/refresh, EF Core, PostgreSQL, Cloudinary et Docker pour une
+              plateforme de logement étudiant au Cameroun.
+            </li>
+            <li>
+              Développé une application Android .NET MAUI avec favoris hors
+              ligne, cartes interactives et messagerie ; logique métier couverte
+              par tests xUnit.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> C#, .NET 10, ASP.NET Core, EF Core,
+            PostgreSQL, Docker, .NET MAUI, xUnit
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>NkapLingua — Développeur Web &amp; Extension (équipe ARTEMIS 237)</h3>
+          <p class="meta">
+            github.com/TSEFACKDEV/safinum-nkaplingua · 2026
+          </p>
+          <ul>
+            <li>
+              Co-développé une extension navigateur Chrome (Manifest V3) et
+              Firefox traduisant les interfaces financières en fulfuldé, ewondo
+              et douala sans modifier le site hôte.
+            </li>
+            <li>
+              Implémenté un mode strict protégeant PIN, OTP, solde et frais d'une
+              traduction automatique non validée ; 188/188 tests réussis sur le
+              site officiel avec restauration complète.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> JavaScript, Chrome MV3, Firefox,
+            Python, FastAPI, NLLB, GitHub Actions
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>BuyAndSale — Développeur Fullstack</h3>
+          <p class="meta">
+            <strong>En ligne :</strong> buyandsale.cm · 2025
+          </p>
+          <ul>
+            <li>
+              Développé l'API et l'expérience d'une place de marché camerounaise
+              avec Node.js, Express, TypeScript, Prisma et PostgreSQL : contrats
+              REST typés et pipeline média Cloudinary.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> Node.js, Express, TypeScript, Prisma,
+            PostgreSQL, Cloudinary
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>DataPipe — Projet systèmes</h3>
+          <p class="meta">github.com/TSEFACKDEV/DATAPIPE · 2026</p>
+          <ul>
+            <li>
+              Construit un outil ETL en ligne de commande en Rust : lecture CSV,
+              JSON et sources délimitées, transformations déclarées en TOML,
+              validation de schémas et export multi-format, avec suite de tests
+              automatisée.
+            </li>
+          </ul>
+          <p class="tech">
+            <strong>Technologies :</strong> Rust, CLI, TOML, tests
+          </p>
+        </article>
+
+        <p class="additional">
+          <strong>Autres projets :</strong> IDS Sprachschule (Next.js,
+          TypeScript, Tailwind CSS) · Rigo &amp; Enzo (Next.js, Prisma,
+          PostgreSQL, Tailwind CSS) · EcoTrack (MongoDB, Express, React,
+          Node.js, TypeScript, UML) · Task (Next.js, Prisma, PostgreSQL)
+        </p>
+      </section>
+
+      <section>
+        <h2>Formation</h2>
+        <ul class="compact-list">
+          <li>
+            <strong>Diplôme d'ingénieur, Génie logiciel</strong> — École
+            nationale supérieure polytechnique de Douala (ENSPD),
+            2022–aujourd'hui. Dernière année (niveau 5) ; major de promotion en
+            génie logiciel 3, 2024–2025 ; parcours d'excellence académique.
+          </li>
+          <li>
+            <strong>Certificat Web &amp; Mobile Development</strong> — GetSmarter
+            Training Center, 2025. Bootcamp fullstack intensif axé sur
+            TypeScript et l'architecture logicielle moderne.
+          </li>
+          <li>
+            <strong>Baccalauréat scientifique C</strong> — Lycée Classique de
+            Dschang, 2022. Mathématiques et physique ; mention Assez Bien.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Distinctions &amp; compétitions</h2>
+        <ul class="compact-list">
+          <li>
+            <strong>Huawei ICT Competition 2026 — Phase nationale, parcours
+            Computing :</strong>
+            qualifié pour la phase nationale après évaluation technique ;
+            connaissances pratiques d'OpenEuler, openGauss, de l'architecture
+            Kunpeng, de l'administration Linux et du déploiement d'architecture
+            cloud.
+          </li>
+          <li>
+            <strong>SAFINUM Innovate Challenge 2026 — NkapLingua, équipe ARTEMIS
+            237 :</strong>
+            conception et préparation d'une extension d'accessibilité financière
+            multilingue pour le défi de Yaoundé, 26–28 novembre 2026.
+          </li>
+          <li>
+            <strong>Hackathon Genuka 2025 — LOKALINK, équipe de 5 :</strong>
+            conception et pitch d'une plateforme web d'économie circulaire
+            permettant aux entrepreneurs camerounais de louer du matériel haut
+            de gamme sous-utilisé.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Langues</h2>
+        <ul class="compact-list">
+          <li>
+            <strong>Français :</strong> langue maternelle
+            <span class="sep">|</span>
+            <strong>Anglais :</strong> niveau professionnel (A2, en progression
+            vers B2 ; anglais professionnel au Smart Corp Language Training
+            Center, 2025–aujourd'hui)
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

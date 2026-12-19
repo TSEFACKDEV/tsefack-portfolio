@@ -61,7 +61,7 @@ export function FrCta({
                     />
                   </a>
                   <a
-                    href="/cv.pdf"
+                    href="/cv-fr.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-ghost"
