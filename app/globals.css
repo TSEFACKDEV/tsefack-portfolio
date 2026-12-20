@@ -9,9 +9,50 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+
+  /* Surfaces — default light */
+  --bg: #f3f6f8;
+  --bg-soft: #eaf0f4;
+  --surface: #ffffff;
+  --surface-strong: #e4edf2;
+
+  /* Ink */
+  --ink: #0a1722;
+  --muted: #435665;
+  --faint: #667b8a;
+
+  /* Hairlines */
+  --line: rgba(10, 45, 65, 0.14);
+  --line-strong: rgba(10, 45, 65, 0.28);
+
+  /* Single accent — deep cyan-blue readable on light */
+  --accent: #0b6f86;
+  --accent-strong: #07586c;
+  --accent-soft: rgba(11, 111, 134, 0.08);
+  --accent-line: rgba(11, 111, 134, 0.32);
+  --accent-glow: rgba(11, 111, 134, 0.2);
+  --accent-contrast: #ffffff;
+
+  /* Status only */
+  --warn: #b45309;
+  --crit: #c81e1e;
+
+  /* Grid */
+  --grid-line: rgba(11, 111, 134, 0.055);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 160ms;
+  --dur-panel: 240ms;
+  --dur-enter: 320ms;
+}
+
+.dark {
   color-scheme: dark;
 
-  /* Surfaces */
+  /* Surfaces — control tower dark */
   --bg: #05080d;
   --bg-soft: #070c12;
   --surface: #0b1118;
@@ -26,7 +67,7 @@
   --line: rgba(125, 225, 255, 0.14);
   --line-strong: rgba(160, 228, 255, 0.28);
 
-  /* Single accent */
+  /* Single accent — luminous cyan on dark */
   --accent: #3fe0ff;
   --accent-strong: #86efff;
   --accent-soft: rgba(63, 224, 255, 0.1);
@@ -40,13 +81,6 @@
 
   /* Grid */
   --grid-line: rgba(125, 225, 255, 0.05);
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in: cubic-bezier(0.2, 0, 0, 1);
-  --dur-micro: 160ms;
-  --dur-panel: 240ms;
-  --dur-enter: 320ms;
 }
 
 @theme inline {
@@ -84,7 +118,7 @@
 
   html {
     background-color: var(--bg);
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     overflow-x: clip;
@@ -340,10 +374,34 @@
     background:
       radial-gradient(
         90% 90% at 50% 44%,
-        rgba(63, 224, 255, 0.09),
+        var(--accent-soft),
         transparent 68%
       ),
       var(--surface);
+  }
+
+  /* Dark HUD surfaces that stay dark in both themes: 3D deck and project
+     preview mockups keep their own local dark tokens so their labels never
+     flip to light-theme ink on a dark canvas. */
+  .hero-panel,
+  .project-cover {
+    --bg: #05080d;
+    --bg-soft: #070c12;
+    --surface: #0b1118;
+    --surface-strong: #101a24;
+    --ink: #e6f1fa;
+    --muted: #93a8bc;
+    --faint: #6c8196;
+    --line: rgba(125, 225, 255, 0.14);
+    --line-strong: rgba(160, 228, 255, 0.28);
+    --accent: #3fe0ff;
+    --accent-strong: #86efff;
+    --accent-soft: rgba(63, 224, 255, 0.1);
+    --accent-line: rgba(125, 225, 255, 0.3);
+    --accent-glow: rgba(63, 224, 255, 0.28);
+    --accent-contrast: #04121a;
+    --grid-line: rgba(125, 225, 255, 0.05);
+    color: var(--ink);
   }
 
   .btn-primary,

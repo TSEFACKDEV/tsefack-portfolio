@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
-import { FrFooter } from "@/components/fr/fr-footer";
+import { Footer } from "@/components/footer";
 import { FrHeader } from "@/components/fr/fr-header";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default function FrNotFound() {
                 />
                 Retour au portfolio
               </Link>
-              <Link href="/fr#projets" className="btn-ghost">
+              <Link href="/fr#work" className="btn-ghost">
                 <Compass
                   className="h-4 w-4"
                   strokeWidth={1.8}
@@ -58,7 +58,7 @@ export default function FrNotFound() {
           </div>
         </div>
       </main>
-      <FrFooter />
+      <Footer locale="fr" />
     </div>
   );
 }

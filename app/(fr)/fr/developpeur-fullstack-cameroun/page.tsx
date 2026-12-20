@@ -22,7 +22,7 @@ const title = "Développeur fullstack au Cameroun — TypeScript, React, Next.js
 export const metadata: Metadata = {
   title: { absolute: `${title} | Calvin Klein Tsefack` },
   description:
-    "Développeur fullstack au Cameroun : sites et applications web, API, backends C#/.NET et Node.js, applications mobiles. TypeScript, React, Next.js, PostgreSQL, Docker. Basé à Douala, disponible à distance.",
+    "Développeur fullstack au Cameroun : sites et applications web, API Node.js/Express, React, Next.js et React Native. TypeScript comme socle principal, avec des bases en C#/.NET, PostgreSQL et Docker. Basé à Douala, disponible à distance.",
   keywords: [
     "développeur fullstack Cameroun",
     "développeur fullstack Douala",
@@ -71,14 +71,14 @@ const services = [
     icon: Server,
     title: "API & backends",
     description:
-      "Des API claires, documentées et testées avec Node.js, Express, ASP.NET Core ou FastAPI.",
+      "Des API claires et documentées avec Node.js, Express et Socket.IO ; bases en ASP.NET Core et FastAPI pour m’adapter au contexte.",
     points: ["API REST et temps réel", "Authentification JWT", "PostgreSQL, MongoDB"],
   },
   {
     icon: Smartphone,
     title: "Applications mobiles",
     description:
-      "Des applications mobiles multiplateformes avec React Native ou Flutter, connectées à vos services.",
+      "Des applications mobiles multiplateformes avec React Native en priorité, et des bases en Flutter, connectées à vos services.",
     points: ["iOS et Android", "Notifications et temps réel", "Publication et mises à jour"],
   },
   {
@@ -216,8 +216,9 @@ export default function FullstackPage() {
         lead={
           <>
             Je conçois des produits numériques complets : une interface claire, un
-            backend fiable et un déploiement maîtrisé. De la première maquette à la
-            mise en production, avec TypeScript, React, Next.js et C#/.NET.
+            backend fiable et une mise en production propre. TypeScript comme socle
+            principal — Node.js, Express, React, Next.js, React Native — avec des
+            bases en C#/.NET, PostgreSQL, Docker et Linux.
           </>
         }
       >
@@ -291,9 +292,9 @@ export default function FullstackPage() {
               Une stack <span className="text-accent">éprouvée</span>.
             </h2>
             <p className="mt-5 max-w-md text-base leading-[1.8] text-muted">
-              TypeScript de bout en bout quand c&apos;est possible, C#/.NET quand le
-              contexte l&apos;exige, et des outils simples qui tiennent en
-              production. Pas de dépendance à la mode : des choix justifiés.
+              TypeScript de bout en bout comme socle principal ; C#/.NET, Python,
+              Rust et Flutter comme bases solides pour m&apos;adapter au contexte.
+              Des outils simples qui tiennent en production, sans dépendance à la mode.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               <span className="chip">MERN</span>

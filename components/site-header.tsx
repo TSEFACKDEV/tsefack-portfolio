@@ -2,8 +2,10 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { navigation, profile } from "@/lib/content";
+import { ThemeToggle } from "./theme-toggle";
 
 const socials = [
   { label: "LinkedIn", href: profile.linkedin },
@@ -15,6 +17,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const pathname = usePathname();
+  const frHref = pathname?.startsWith("/work/") ? `/fr${pathname}` : "/fr";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -106,10 +110,12 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle locale="en" />
             <Link
-              href="/fr"
+              href={frHref}
               hrefLang="fr"
-              className="hidden min-h-[44px] min-w-[44px] items-center justify-center border border-line px-3 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:inline-flex"
+              aria-label="Version française"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-line px-2.5 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:px-3"
             >
               FR
             </Link>
@@ -193,9 +199,21 @@ export function SiteHeader() {
                     </a>
                   ))}
                 </div>
-                <p className="label mt-3 text-faint">
-                  {profile.location} · {profile.timezone}
-                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted">
+                  <Link
+                    href={frHref}
+                    hrefLang="fr"
+                    className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-accent"
+                  >
+                    Version française
+                  </Link>
+                  <span aria-hidden="true" className="text-faint">
+                    ·
+                  </span>
+                  <span>
+                    {profile.location} · {profile.timezone}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

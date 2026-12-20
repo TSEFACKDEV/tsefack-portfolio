@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "./reveal";
 
 type SectionHeadingProps = {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
@@ -21,8 +21,12 @@ export function SectionHeading({
       <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
         <Reveal className="max-w-3xl">
           <div className="flex items-center gap-3">
-            <span className="label tabular text-accent">{index}</span>
-            <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+            {index && (
+              <>
+                <span className="label tabular text-accent">{index}</span>
+                <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
+              </>
+            )}
             <span className="label text-muted">{eyebrow}</span>
           </div>
           <h2 className="mt-5 font-display text-[clamp(2.15rem,4.6vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.025em] text-ink">

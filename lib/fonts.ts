@@ -21,8 +21,8 @@ export const sora = Sora({
 export const fontClassName = `${chakraPetch.variable} ${sora.variable}`;
 
 /**
- * The site is dark-only. The boot script marks the document as scripted
- * (used by CSS-only reveals) and locks the colour scheme; it never stores a
- * theme preference anymore.
+ * Default to the light theme. Only an explicit visitor choice stored in
+ * localStorage switches the document to dark, and the class is set before
+ * first paint so there is no flash.
  */
-export const themeScript = `(function(){try{var d=document.documentElement;d.classList.add("js");d.style.colorScheme="dark";}catch(e){}})();`;
+export const themeScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var t=localStorage.getItem("theme");var dark=t==="dark";d.classList.toggle("dark",dark);d.style.colorScheme=dark?"dark":"light";}catch(e){}})();`;

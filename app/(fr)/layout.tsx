@@ -2,35 +2,41 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { DocumentShell } from "@/components/document-shell";
 import { profile } from "@/lib/content";
-import { personSchemaFr, siteDescriptionFr, viewportTheme } from "@/lib/schema";
+import { siteDescriptionFr, siteSchemaFr, viewportTheme } from "@/lib/schema";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
     default:
-      "Développeur fullstack et ingénieur logiciel au Cameroun — Calvin Klein Tsefack",
+      "Tsefack Calvin Klein — Développeur fullstack, DevOps & tech au Cameroun",
     template: "%s — Calvin Klein Tsefack",
   },
   description: siteDescriptionFr,
   applicationName: "Calvin Klein Tsefack — Portfolio",
   keywords: [
-    "Calvin Klein Tsefack",
     "Tsefack Calvin Klein",
+    "Calvin Klein Tsefack",
+    "Tsefack",
     "développeur fullstack",
     "développeur fullstack Cameroun",
     "développeur fullstack Douala",
     "développeur web Cameroun",
     "développeur mobile Cameroun",
+    "devops cameroun",
     "DevOps Cameroun",
-    "ingénieur informatique Cameroun",
-    "ingénieur logiciel Cameroun",
+    "tech cameroun",
+    "Tech Cameroun",
     "informatique Cameroun",
+    "ingénieur logiciel Cameroun",
+    "ingénieur informatique Cameroun",
     "développeur TypeScript",
     "développeur React",
     "développeur Next.js",
-    "développeur C# .NET",
+    "développeur React Native",
+    "développeur Node.js",
     "ENSPD",
     "Douala",
+    "Afrique",
   ],
   authors: [{ name: profile.name, url: profile.linkedin }],
   creator: profile.name,
@@ -50,7 +56,7 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "/fr",
     siteName: `${profile.name} — Portfolio`,
-    title: "Développeur fullstack et ingénieur logiciel au Cameroun",
+    title: "Tsefack Calvin Klein — Développeur fullstack, DevOps & tech au Cameroun",
     description: siteDescriptionFr,
     images: [
       {
@@ -63,7 +69,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Développeur fullstack et ingénieur logiciel au Cameroun",
+    title: "Tsefack Calvin Klein — Développeur fullstack, DevOps & tech au Cameroun",
     description: siteDescriptionFr,
     creator: "@TSEFACKDEV",
     images: ["/og-image-fr.png"],
@@ -92,13 +98,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: [...viewportTheme],
+  colorScheme: "light dark",
+  themeColor: viewportTheme,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/fr">) {
   return (
-    <DocumentShell lang="fr" schema={personSchemaFr}>
+    <DocumentShell lang="fr" schema={siteSchemaFr}>
       {children}
     </DocumentShell>
   );

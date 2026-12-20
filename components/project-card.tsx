@@ -8,10 +8,43 @@ import { ProjectCover } from "./project-cover";
 type ProjectCardProps = {
   project: Project;
   className?: string;
+  locale?: "en" | "fr";
 };
 
-export function ProjectCard({ project, className = "" }: ProjectCardProps) {
+const labels = {
+  en: {
+    readCase: "Read the",
+    caseStudy: "case study",
+    mapScreen: "map screen",
+    homeScreen: "home screen",
+    code: "Code",
+    liveSite: "Live site",
+    caseStudyLink: "Case study",
+  },
+  fr: {
+    readCase: "Lire l’étude de cas",
+    caseStudy: "",
+    mapScreen: "écran carte",
+    homeScreen: "écran d’accueil",
+    code: "Code",
+    liveSite: "Site en ligne",
+    caseStudyLink: "Étude de cas",
+  },
+} as const;
+
+export function ProjectCard({
+  project,
+  className = "",
+  locale = "en",
+}: ProjectCardProps) {
   const live = liveHref(project);
+  const t = labels[locale];
+  const caseHref =
+    locale === "fr" ? `/fr/work/${project.slug}` : `/work/${project.slug}`;
+  const titleAria =
+    locale === "fr"
+      ? `${t.readCase} ${project.title}`
+      : `${t.readCase} ${project.title} ${t.caseStudy}`;
 
   return (
     <article
@@ -19,12 +52,12 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
     >
       <div className="p-2.5 pb-0">
         <Link
-          href={`/work/${project.slug}`}
+          href={caseHref}
           aria-hidden="true"
           className="block"
           tabIndex={-1}
         >
-          <ProjectCover project={project} />
+          <ProjectCover project={project} locale={locale} />
         </Link>
       </div>
 
@@ -32,9 +65,9 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <Link
-              href={`/work/${project.slug}`}
+              href={caseHref}
               className="inline-flex min-h-[44px] items-center"
-              aria-label={`Read the ${project.title} case study`}
+              aria-label={titleAria}
             >
               <h3 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-accent">
                 {project.title}
@@ -56,14 +89,14 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
         )}
 
         <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.stack.slice(0, project.featured ? 6 : 4).map((tech) => (
+          {(project.stack ?? []).slice(0, project.featured ? 6 : 4).map((tech) => (
             <span key={tech} className="chip">
               {tech}
             </span>
           ))}
-          {project.stack.length > (project.featured ? 6 : 4) && (
+          {(project.stack ?? []).length > (project.featured ? 6 : 4) && (
             <span className="chip border-dashed">
-              +{project.stack.length - (project.featured ? 6 : 4)}
+              +{(project.stack ?? []).length - (project.featured ? 6 : 4)}
             </span>
           )}
         </div>
@@ -71,7 +104,7 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
         <div className="mt-auto pt-5">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-2">
             <Link
-              href={`/work/${project.slug}`}
+              href={caseHref}
               className="label inline-flex min-h-[44px] items-center text-faint transition-colors duration-150 hover:text-accent"
             >
               {project.role}
@@ -86,7 +119,7 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
                   className="label inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-muted transition-colors duration-150 hover:text-accent"
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
-                  Code
+                  {t.code}
                 </a>
               )}
               {live ? (
@@ -96,7 +129,7 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
                   rel="noopener noreferrer"
                   className="label inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-ink transition-colors duration-150 hover:text-accent"
                 >
-                  Live site
+                  {t.liveSite}
                   <ExternalLink
                     className="h-3.5 w-3.5"
                     strokeWidth={1.8}
@@ -105,10 +138,10 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
                 </a>
               ) : !project.repo ? (
                 <Link
-                  href={`/work/${project.slug}`}
+                  href={caseHref}
                   className="label inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-ink transition-colors duration-150 hover:text-accent"
                 >
-                  Case study
+                  {t.caseStudyLink}
                   <ExternalLink
                     className="h-3.5 w-3.5"
                     strokeWidth={1.8}

@@ -146,7 +146,7 @@
     "year": "2026 – Present",
     "role": "Fullstack & IoT Developer",
     "category": "Ongoing",
-    "description": "A fleet-telemetry product, now live on the web. An ESP32-C3 tracker publishes over MQTT with a local journal, GPS clock and adaptive WORK / MOVE / STANDBY modes. The Express and Prisma API handles geofences, alerts, HMAC-signed commands and scoped owner API keys. A real-time Next.js control tower and an Expo mobile app complete the chain.",
+    "description": "A fleet-telemetry platform built end to end. An ESP32-C3 tracker publishes over MQTT with a local journal, GPS clock and adaptive WORK / MOVE / STANDBY modes. The Express and Prisma API handles geofences, alerts, HMAC-signed commands and scoped owner API keys. A real-time Next.js control tower and an Expo mobile app complete the chain.",
     "stack": [
       "Next.js",
       "React Native",
@@ -162,7 +162,7 @@
     "glyph": "F",
     "cover": "midnight",
     "highlights": [
-      "Live HTTPS control tower: live position, trip replay, geofences and alerts",
+      "Real-time Next.js control tower: position, trip replay, geofences and alerts",
       "ESP32-C3 firmware with local journal, GPS clock and adaptive reporting modes",
       "Owner API with scoped, revocable keys and read-only Socket.IO stream",
       "MQTT telemetry and HMAC-signed remote commands, end to end"
@@ -172,8 +172,8 @@
     "updatedAt": "2026-11-18T09:00:00.000Z",
     "href": "https://faucon.169.58.69.36.sslip.io/",
     "image": "/work/faucon.jpg",
-    "imageAlt": "Faucon fleet telemetry landing page with a live map preview",
-    "domain": "faucon · live"
+    "imageAlt": "Faucon fleet telemetry landing page with a map preview",
+    "domain": "faucon · telemetry"
   },
   {
     "slug": "locatcam",

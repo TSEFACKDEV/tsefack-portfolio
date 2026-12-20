@@ -51,16 +51,52 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       },
     },
+    {
+      url: `${profile.siteUrl}/fr/tech-cameroun`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          fr: `${profile.siteUrl}/fr/tech-cameroun`,
+          en: profile.siteUrl,
+        },
+      },
+    },
   ];
 
   return [
     englishHome,
     ...frenchPages,
-    ...projects.map((project) => ({
-      url: `${profile.siteUrl}/work/${project.slug}`,
-      lastModified: project.updatedAt ? new Date(project.updatedAt) : undefined,
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
-    })),
+    ...projects.flatMap((project) => {
+      const lastModified = project.updatedAt
+        ? new Date(project.updatedAt)
+        : undefined;
+      return [
+        {
+          url: `${profile.siteUrl}/work/${project.slug}`,
+          lastModified,
+          changeFrequency: "yearly" as const,
+          priority: 0.7,
+          alternates: {
+            languages: {
+              en: `${profile.siteUrl}/work/${project.slug}`,
+              fr: `${profile.siteUrl}/fr/work/${project.slug}`,
+            },
+          },
+        },
+        {
+          url: `${profile.siteUrl}/fr/work/${project.slug}`,
+          lastModified,
+          changeFrequency: "yearly" as const,
+          priority: 0.65,
+          alternates: {
+            languages: {
+              fr: `${profile.siteUrl}/fr/work/${project.slug}`,
+              en: `${profile.siteUrl}/work/${project.slug}`,
+            },
+          },
+        },
+      ];
+    }),
   ];
 }

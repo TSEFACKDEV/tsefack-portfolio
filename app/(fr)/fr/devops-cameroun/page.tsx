@@ -235,9 +235,10 @@ export default function DevopsPage() {
         }
         lead={
           <>
-            Déployer plus souvent, avec moins de risques. Je mets en place des
-            pipelines CI/CD, des environnements Docker et des serveurs Linux
-            fiables — du capteur IoT à la base de données.
+            Déployer plus souvent, avec moins de risques. J&apos;automatise avec
+            GitHub Actions, je conteneurise avec Docker et je configure des
+            serveurs Linux — des bases solides, appliquées à mes propres projets
+            comme Faucon, LocatCam et ce portfolio.
           </>
         }
       >

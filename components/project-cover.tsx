@@ -3,13 +3,42 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/content";
 import { liveHref } from "@/lib/content";
 
+type Locale = "en" | "fr";
+
 type ProjectCoverProps = {
   project: Project;
   ratio?: "card" | "wide";
   priority?: boolean;
+  locale?: Locale;
 };
 
-function RadarVisual({ project }: { project: Project }) {
+const labels = {
+  en: {
+    project: "Project",
+    categories: { Commercial: "Commercial", Academic: "Academic", Ongoing: "Ongoing" },
+    iotPlatform: "IoT tracking platform",
+    mqttLink: "MQTT link",
+    mapScreen: "map screen",
+    homeScreen: "home screen",
+    live: "Live",
+    academicCase: "Academic case study",
+    inDevelopment: "In development",
+  },
+  fr: {
+    project: "Projet",
+    categories: { Commercial: "Commercial", Academic: "Académique", Ongoing: "En cours" },
+    iotPlatform: "Plateforme de suivi IoT",
+    mqttLink: "Lien MQTT",
+    mapScreen: "écran carte",
+    homeScreen: "écran d’accueil",
+    live: "En ligne",
+    academicCase: "Étude de cas académique",
+    inDevelopment: "En développement",
+  },
+} as const;
+
+function RadarVisual({ project, locale }: { project: Project; locale: Locale }) {
+  const t = labels[locale];
   return (
     <>
       <div aria-hidden="true" className="absolute inset-0 cover-fade" />
@@ -31,7 +60,7 @@ function RadarVisual({ project }: { project: Project }) {
         <span className="label text-faint">Mode · move</span>
         <span className="label inline-flex items-center gap-1.5 text-accent">
           <span className="h-1.5 w-1.5 bg-accent" />
-          MQTT link
+          {t.mqttLink}
         </span>
       </div>
 
@@ -40,9 +69,7 @@ function RadarVisual({ project }: { project: Project }) {
           <span className="block font-display text-[24px] font-semibold leading-none tracking-[-0.02em] text-ink">
             {project.title}
           </span>
-          <span className="label mt-2 block text-muted">
-            IoT tracking platform
-          </span>
+          <span className="label mt-2 block text-muted">{t.iotPlatform}</span>
         </div>
         <span className="grid h-10 w-10 place-items-center border border-accent-line bg-accent-soft text-accent">
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
@@ -52,8 +79,9 @@ function RadarVisual({ project }: { project: Project }) {
   );
 }
 
-function MobileVisual({ project }: { project: Project }) {
+function MobileVisual({ project, locale }: { project: Project; locale: Locale }) {
   const shots = project.images ?? [];
+  const t = labels[locale];
 
   return (
     <>
@@ -67,7 +95,7 @@ function MobileVisual({ project }: { project: Project }) {
             <div className="relative aspect-[9/19]">
               <Image
                 src={shots[0]}
-                alt={`${project.title} map screen`}
+                alt={`${project.title} ${t.mapScreen}`}
                 fill
                 sizes="(max-width: 1024px) 30vw, 200px"
                 className="object-cover object-top"
@@ -80,7 +108,7 @@ function MobileVisual({ project }: { project: Project }) {
             <div className="relative aspect-[9/19]">
               <Image
                 src={shots[1]}
-                alt={`${project.title} home screen`}
+                alt={`${project.title} ${t.homeScreen}`}
                 fill
                 sizes="(max-width: 1024px) 34vw, 220px"
                 className="object-cover object-top"
@@ -97,12 +125,19 @@ export function ProjectCover({
   project,
   ratio = "card",
   priority = false,
+  locale = "en",
 }: ProjectCoverProps) {
   const live = liveHref(project);
+  const t = labels[locale];
+  const categoryLabel = t.categories[project.category] ?? project.category;
+  const imageAlt =
+    locale === "fr" && project.slug === "faucon"
+      ? "Page d’accueil Faucon de télémétrie de flotte avec aperçu de carte"
+      : project.imageAlt ?? `${project.title} screenshot`;
 
   return (
     <div
-      className={`relative overflow-hidden border border-line bg-[#07111a] ${
+      className={`project-cover relative overflow-hidden border border-line bg-[#07111a] ${
         ratio === "wide" ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[16/10]"
       }`}
     >
@@ -110,16 +145,18 @@ export function ProjectCover({
       <div aria-hidden="true" className="absolute inset-0 cover-grid opacity-70" />
 
       <div className="relative z-20 flex items-start justify-between gap-3 p-4">
-        <span className="label text-muted">Project / {project.index}</span>
+        <span className="label text-muted">
+          {t.project} / {project.index}
+        </span>
         <span className="chip border-accent-line bg-bg/70 text-ink backdrop-blur-sm">
-          {project.category}
+          {categoryLabel}
         </span>
       </div>
 
       {project.visual === "radar" ? (
-        <RadarVisual project={project} />
+        <RadarVisual project={project} locale={locale} />
       ) : project.visual === "mobile" ? (
-        <MobileVisual project={project} />
+        <MobileVisual project={project} locale={locale} />
       ) : project.image ? (
         <div className="absolute inset-x-4 bottom-0 top-[54px] z-10 overflow-hidden border border-line-strong border-b-0 bg-[#050b12] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
           <div className="flex h-8 items-center border-b border-line bg-surface px-3">
@@ -129,14 +166,14 @@ export function ProjectCover({
               <span className="h-1.5 w-1.5 bg-faint/50" />
             </span>
             <span className="label mx-auto truncate border border-line bg-bg px-3 py-0.5 text-faint">
-              {project.domain}
+              {project.domain ?? `${project.slug}.app`}
             </span>
             <span aria-hidden="true" className="w-6" />
           </div>
           <div className="relative h-[calc(100%-2rem)] overflow-hidden">
             <Image
               src={project.image}
-              alt={project.imageAlt ?? `${project.title} website screenshot`}
+              alt={imageAlt}
               fill
               priority={priority}
               unoptimized={project.image.startsWith("http")}
@@ -146,7 +183,7 @@ export function ProjectCover({
             {live && (
               <span className="label absolute bottom-3 left-3 inline-flex items-center gap-1.5 border border-accent-line bg-bg/85 px-2.5 py-1.5 text-accent backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 bg-accent" />
-                Live
+                {t.live}
               </span>
             )}
           </div>
@@ -174,8 +211,8 @@ export function ProjectCover({
               </span>
               <span className="label mt-2 block text-muted">
                 {project.category === "Academic"
-                  ? "Academic case study"
-                  : "In development"}
+                  ? t.academicCase
+                  : t.inDevelopment}
               </span>
             </div>
             {ratio === "card" && (

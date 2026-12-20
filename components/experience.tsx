@@ -6,34 +6,110 @@ import {
   Phone,
 } from "lucide-react";
 import { experience, profile, references } from "@/lib/content";
+import {
+  frExperience,
+  frProfile,
+  frReferences,
+} from "@/lib/content-fr";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
+type ExperienceProps = {
+  locale?: "en" | "fr";
+};
+
+const copy = {
+  en: {
+    eyebrow: "Experience",
+    title: (
+      <>
+        A path built on <span className="text-accent">practice</span>.
+      </>
+    ),
+    description:
+      "Internships, competitions and continuous training — the experiences that shaped how I build.",
+    cvTitle: "The full story, ATS-ready.",
+    cvBody:
+      "A concise, print-ready CV covering education, projects and technical skills.",
+    cvPrimary: "Download CV",
+    cvSecondary: "CV français",
+    education: "Education",
+    references: "References",
+    based: `Based in ${profile.location} · ${profile.timezone}. Open to remote and on-site opportunities.`,
+    educationItems: [
+      {
+        title: "Engineering Degree, Software Engineering",
+        detail: "NHPSD · 2022 – present (final year, Level 5)",
+      },
+      {
+        title: "Professional English Training",
+        detail: "Smart Corp · 2025 – present",
+      },
+      {
+        title: "Scientific Baccalauréat C",
+        detail: "Lycée Classique de Dschang · 2022, honours",
+      },
+    ],
+  },
+  fr: {
+    eyebrow: "Parcours",
+    title: (
+      <>
+        Un parcours construit sur la <span className="text-accent">pratique</span>.
+      </>
+    ),
+    description:
+      "Stages, compétitions et formation continue — les expériences qui ont façonné ma façon de construire.",
+    cvTitle: "Le parcours complet, prêt ATS.",
+    cvBody:
+      "Un CV concis et imprimable couvrant formation, projets et compétences techniques.",
+    cvPrimary: "Télécharger le CV",
+    cvSecondary: "English CV",
+    education: "Formation",
+    references: "Références",
+    based: `Basé à ${frProfile.location} · ${frProfile.timezone}. Ouvert aux opportunités en remote et sur site.`,
+    educationItems: [
+      {
+        title: "Diplôme d’ingénieur, Génie logiciel",
+        detail: "ENSPD · 2022 – aujourd’hui (dernière année, niveau 5)",
+      },
+      {
+        title: "Formation professionnelle en anglais",
+        detail: "Smart Corp · 2025 – aujourd’hui",
+      },
+      {
+        title: "Baccalauréat scientifique C",
+        detail: "Lycée Classique de Dschang · 2022, mention Assez Bien",
+      },
+    ],
+  },
+} as const;
+
 function typeTone(type: string) {
   if (type === "Distinction") return "border-accent-line text-accent";
-  if (type === "Education") return "text-muted";
+  if (type === "Education" || type === "Formation") return "text-muted";
   return "text-muted";
 }
 
-export function Experience() {
+export function Experience({ locale = "en" }: ExperienceProps) {
+  const t = copy[locale];
+  const items = locale === "fr" ? frExperience : experience;
+  const refs = locale === "fr" ? frReferences : references;
+
   return (
     <section id="experience" className="relative py-20 sm:py-28">
       <div className="shell">
         <SectionHeading
-          index="03"
-          eyebrow="Experience"
-          title={
-            <>
-              A path built on <span className="text-accent">practice</span>.
-            </>
-          }
-          description="Internships, competitions and continuous training — the experiences that shaped how I build."
+          index="04"
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             <div className="relative">
-              {experience.map((item, index) => (
+              {items.map((item, index) => (
                 <Reveal key={`${item.year}-${item.title}`} delay={index * 0.05}>
                   <article className="relative border-l border-line pb-12 pl-6 last:pb-0 md:grid md:grid-cols-[6rem_1fr] md:gap-8 md:pl-8">
                     <span
@@ -86,15 +162,14 @@ export function Experience() {
                       aria-hidden="true"
                     />
                     <p className="mt-4 font-display text-[24px] font-semibold leading-tight tracking-[-0.015em] text-ink">
-                      The full story, ATS-ready.
+                      {t.cvTitle}
                     </p>
                     <p className="mt-2 text-[15px] leading-[1.65] text-muted">
-                      A concise, print-ready CV covering education, projects and
-                      technical skills.
+                      {t.cvBody}
                     </p>
                     <div className="mt-5 flex flex-wrap items-center gap-3">
                       <a
-                        href="/cv.pdf"
+                        href={locale === "fr" ? "/cv-fr.pdf" : "/cv.pdf"}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary btn-sm"
@@ -104,7 +179,7 @@ export function Experience() {
                           strokeWidth={2}
                           aria-hidden="true"
                         />
-                        Download CV
+                        {t.cvPrimary}
                         <ArrowUpRight
                           className="arrow h-3.5 w-3.5"
                           strokeWidth={2}
@@ -112,12 +187,12 @@ export function Experience() {
                         />
                       </a>
                       <a
-                        href="/cv-fr.pdf"
+                        href={locale === "fr" ? "/cv.pdf" : "/cv-fr.pdf"}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-ghost btn-sm"
                       >
-                        CV français
+                        {t.cvSecondary}
                       </a>
                     </div>
                   </div>
@@ -126,34 +201,19 @@ export function Experience() {
 
               <Reveal delay={0.08}>
                 <div className="mt-5 border border-line bg-surface p-6">
-                  <p className="label text-faint">Education</p>
+                  <p className="label text-faint">{t.education}</p>
                   <div className="mt-4 space-y-4">
-                    <div>
-                      <p className="text-[15px] font-semibold leading-snug text-ink">
-                        Engineering Degree, Software Engineering
-                      </p>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
-                        NHPSD · 2022 – present (final year, Level 5)
-                      </p>
-                    </div>
-                    <div className="h-px w-full bg-line" />
-                    <div>
-                      <p className="text-[15px] font-semibold leading-snug text-ink">
-                        Professional English Training
-                      </p>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
-                        Smart Corp · 2025 – present
-                      </p>
-                    </div>
-                    <div className="h-px w-full bg-line" />
-                    <div>
-                      <p className="text-[15px] font-semibold leading-snug text-ink">
-                        Scientific Baccalauréat C
-                      </p>
-                      <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
-                        Lycée Classique de Dschang · 2022, honours
-                      </p>
-                    </div>
+                    {t.educationItems.map((item, index) => (
+                      <div key={item.title}>
+                        {index > 0 && <div className="mb-4 h-px w-full bg-line" />}
+                        <p className="text-[15px] font-semibold leading-snug text-ink">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </Reveal>
@@ -162,7 +222,7 @@ export function Experience() {
                 <details className="group mt-5 border border-line bg-surface">
                   <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
                     <span className="label text-muted">
-                      References · {references.length}
+                      {t.references} · {refs.length}
                     </span>
                     <ChevronDown
                       className="h-4 w-4 text-muted transition-transform duration-150 ease-[var(--ease-out)] group-open:rotate-180"
@@ -171,7 +231,7 @@ export function Experience() {
                     />
                   </summary>
                   <div className="space-y-5 border-t border-line px-5 py-5">
-                    {references.map((reference) => (
+                    {refs.map((reference) => (
                       <div key={reference.name}>
                         <p className="text-[15px] font-semibold text-ink">
                           {reference.name}
@@ -198,8 +258,7 @@ export function Experience() {
 
               <Reveal delay={0.2}>
                 <p className="mt-6 text-[14px] leading-relaxed text-faint">
-                  Based in {profile.location} · {profile.timezone}. Open to
-                  remote and on-site opportunities.
+                  {t.based}
                 </p>
               </Reveal>
             </div>

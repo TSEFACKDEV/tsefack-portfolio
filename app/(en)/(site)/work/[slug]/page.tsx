@@ -57,9 +57,15 @@ export async function generateMetadata({
     keywords: [...project.stack, project.title, "Calvin Klein Tsefack"],
     alternates: {
       canonical: `/work/${project.slug}`,
+      languages: {
+        en: `/work/${project.slug}`,
+        fr: `/fr/work/${project.slug}`,
+        "x-default": `/work/${project.slug}`,
+      },
     },
     openGraph: {
       type: "article",
+      locale: "en_US",
       title: `${project.title} — ${project.subtitle}`,
       description: project.description,
       url: `/work/${project.slug}`,
@@ -229,15 +235,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <Reveal>
               <p className="label text-accent">Overview</p>
               <p className="mt-4 text-[17px] leading-[1.8] text-ink/90 sm:text-[19px]">
-                {project.description}
+                {(project.description ?? project.subtitle)}
               </p>
             </Reveal>
 
-            {project.highlights.length > 0 && (
+            {(project.highlights ?? []).length > 0 && (
               <Reveal delay={0.06} className="mt-10">
                 <p className="label text-accent">What it does</p>
                 <ul className="mt-4 divide-y divide-line border-y border-line">
-                  {project.highlights.map((highlight, highlightIndex) => (
+                  {(project.highlights ?? []).map((highlight, highlightIndex) => (
                     <li
                       key={highlight}
                       className="flex items-baseline gap-5 py-4"
@@ -269,7 +275,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   </h2>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
+                  {(project.stack ?? []).map((tech) => (
                     <span key={tech} className="chip">
                       {tech}
                     </span>

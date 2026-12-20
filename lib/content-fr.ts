@@ -3,9 +3,10 @@ import { profile } from "@/lib/content";
 export const frProfile = {
   role: "Développeur fullstack & ingénieur logiciel",
   location: "Douala, Cameroun",
+  timezone: "GMT+1",
   availability: "Ouvert aux stages, missions et collaborations",
   summary:
-    "Développeur fullstack et ingénieur logiciel basé à Douala. Je conçois des applications web, mobiles et des API robustes avec TypeScript, React, Next.js, C#/.NET et PostgreSQL.",
+    "Développeur fullstack et étudiant ingénieur en génie logiciel à Douala. Je développe des applications web, mobiles et des API avec TypeScript — Node.js, Express, React, Next.js et React Native — et j'ai des bases en C#/.NET, Python, Rust, Flutter, PostgreSQL et Linux.",
   email: profile.email,
   phone: profile.phone,
   phoneHref: profile.phoneHref,
@@ -15,11 +16,12 @@ export const frProfile = {
 } as const;
 
 export const frNavigation = [
-  { id: "expertise", label: "Expertises", index: "01" },
-  { id: "projets", label: "Projets", index: "02" },
-  { id: "parcours", label: "Parcours", index: "03" },
-  { id: "faq", label: "FAQ", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
+  { id: "about", label: "À propos", index: "01" },
+  { id: "work", label: "Projets", index: "02" },
+  { id: "expertise", label: "Expertises", index: "03" },
+  { id: "experience", label: "Parcours", index: "04" },
+  { id: "skills", label: "Compétences", index: "05" },
+  { id: "contact", label: "Contact", index: "06" },
 ] as const;
 
 export type Expertise = {
@@ -34,11 +36,11 @@ export const expertises: Expertise[] = [
     title: "Développement fullstack",
     icon: "layers",
     description:
-      "Des interfaces claires et des API solides, du prototype à la mise en production.",
+      "Des interfaces claires et des API solides, du prototype à la mise en production, avec TypeScript comme socle quotidien.",
     points: [
       "React, Next.js, React Native, Tailwind CSS",
-      "Node.js, Express, ASP.NET Core, FastAPI",
-      "PostgreSQL, MongoDB, Prisma, EF Core",
+      "Node.js, Express, API REST, Socket.IO",
+      "PostgreSQL, Prisma, et bases en ASP.NET Core / EF Core",
     ],
   },
   {
@@ -47,9 +49,9 @@ export const expertises: Expertise[] = [
     description:
       "Automatiser les livraisons, conteneuriser les services et garder la production observable.",
     points: [
-      "Docker, Linux (Ubuntu, openEuler), VPS",
-      "CI/CD avec GitHub Actions",
-      "MQTT, Socket.IO, supervision et logs",
+      "Bases solides en Docker et Linux (Ubuntu, OpenEuler)",
+      "GitHub Actions, Vercel et déploiement sur VPS",
+      "MQTT, WebSocket, supervision et logs",
     ],
   },
   {
@@ -94,9 +96,9 @@ export const frProjects: FrProject[] = [
   {
     slug: "faucon",
     title: "Faucon",
-    tag: "Télémétrie de flotte · en production",
+    tag: "Télémétrie de flotte · projet complet",
     description:
-      "Plateforme de suivi de flotte en temps réel : firmware ESP32-C3, pipeline MQTT et Socket.IO, tour de contrôle Next.js et application mobile Expo. Déployée et utilisée en conditions réelles.",
+      "Plateforme de suivi de flotte en temps réel : firmware ESP32-C3, pipeline MQTT et Socket.IO, tour de contrôle Next.js et application mobile Expo.",
     stack: ["ESP32-C3", "MQTT", "Socket.IO", "Next.js", "Expo"],
   },
   {
@@ -134,7 +136,7 @@ export const frTimeline = [
   },
   {
     year: "2026",
-    title: "Faucon — plateforme de télémétrie en production",
+    title: "Faucon — plateforme de télémétrie de flotte",
     detail:
       "Conception du firmware, du pipeline temps réel et des interfaces web et mobiles de suivi de flotte.",
   },
@@ -166,7 +168,7 @@ export const faqPillar: FaqItem[] = [
   {
     question: "Quelles technologies maîtrise-t-il ?",
     answer:
-      "TypeScript, JavaScript, React, Next.js, React Native, Node.js, Express, C# avec ASP.NET Core et EF Core, Python, Rust, PostgreSQL, MongoDB, Prisma, Docker, Linux et GitHub Actions. Il travaille également avec MQTT et Socket.IO pour les applications temps réel.",
+      "Son cœur d'expertise est TypeScript : Node.js, Express, React, Next.js et React Native, avec PostgreSQL, Prisma, Tailwind CSS et Socket.IO. Il a aussi des bases en C#/.NET (ASP.NET Core, EF Core), Python/FastAPI, Rust, Flutter/Dart, Docker et Linux, ainsi que MQTT et WebRTC pour le temps réel.",
   },
   {
     question: "Travaille-t-il avec des entreprises au Cameroun et à l'étranger ?",
@@ -246,3 +248,421 @@ export const frContact = {
   body: "Décrivez le contexte et l'objectif : je réponds avec une approche claire, un périmètre réaliste et les prochaines étapes.",
   cta: "Écrire un e-mail",
 } as const;
+
+
+export const frBio = [
+  "Je suis en dernière année de génie logiciel à l'École nationale supérieure polytechnique de Douala (niveau 5), major de ma promotion pour l'année académique 2024–2025. Mon travail se situe à l'intersection d'une ingénierie rigoureuse et d'une interface soignée : une architecture propre en dessous, une clarté calme en surface.",
+  "Ma stack cœur est TypeScript, de bout en bout : Node.js et Express côté serveur, React et Next.js côté web, React Native côté mobile, avec PostgreSQL, Prisma et Socket.IO. C'est là que je suis le plus à l'aise et que je livre : Faucon (firmware ESP32-C3, pipeline MQTT, tour de contrôle Next.js et application Expo), Check! Games! (jeu de cartes multijoueur en temps réel) et FiscCam (PWA fiscale construite en équipe de quatre). Avec Team ARTEMIS 237, j'ai aussi co-construit NkapLingua, une extension navigateur qui rend les interfaces financières lisibles en fulfuldé, ewondo et douala. À côté, j'ai des bases en C#/.NET, Python, Rust, Flutter/Dart, Docker et Linux, et j'apprends davantage sur les systèmes, la CI/CD et l'écosystème Huawei (openEuler, openGauss). En 2026, je me suis qualifié pour la phase nationale du Huawei ICT Competition, parcours Computing.",
+  "En dehors du code, je chante en chorale, lis de la littérature technique et suis le football. J'aime un logiciel qui respecte les personnes qui l'utilisent : rapide, accessible et construit pour durer.",
+] as const;
+
+export const frStats = [
+  { value: "1er", label: "de promotion, Génie logiciel 3", detail: "2024 – 2025" },
+  {
+    value: "80+",
+    label: "dépôts publics sur GitHub",
+    detail: "TypeScript d'abord · Node · React",
+  },
+  {
+    value: "12+",
+    label: "produits et déploiements livrés",
+    detail: "Web, mobile et API",
+  },
+  { value: "2026", label: "Phase nationale Huawei ICT", detail: "Parcours Computing" },
+] as const;
+
+export const frCurrently = [
+  { label: "En cours", value: "Check! Games! et FiscCam" },
+  { label: "Construction", value: "Faucon — plateforme de télémétrie" },
+  { label: "Diplôme", value: "Génie logiciel, dernière année (niveau 5)" },
+  { label: "Apprentissage", value: "Rust, .NET et systèmes distribués" },
+] as const;
+
+export const frExperience = [
+  {
+    year: "2026",
+    title: "Compétition — SAFINUM Innovate Challenge",
+    org: "NkapLingua · Équipe ARTEMIS 237",
+    type: "Compétition",
+    description:
+      "Extension navigateur qui traduit les interfaces financières en fulfuldé, ewondo et douala, avec un mode strict qui protège PIN, OTP et solde tant qu'aucun pack validé par un humain n'existe. Préparée avec Team ARTEMIS 237 pour le challenge de Yaoundé, 26–28 novembre 2026.",
+    tags: ["Accessibilité", "Extensions web", "Python", "Langues camerounaises"],
+  },
+  {
+    year: "2026",
+    title: "Phase nationale — Huawei ICT Competition",
+    org: "Huawei · Parcours Computing",
+    type: "Distinction",
+    description:
+      "Qualifié pour la phase nationale. Découverte pratique de l'écosystème Huawei : OpenEuler, openGauss et l'architecture Kunpeng.",
+    tags: ["OpenEuler", "openGauss", "Administration système", "Cloud"],
+  },
+  {
+    year: "2026",
+    title: "Faucon — Plateforme de télémétrie de flotte",
+    org: "Projet fullstack & IoT",
+    type: "Projet",
+    description:
+      "Chaîne complète de télémétrie : firmware ESP32-C3 publiant en MQTT, API Express et Prisma avec géofences et commandes signées HMAC, tour de contrôle Next.js en temps réel et application mobile Expo.",
+    tags: ["TypeScript", "Next.js", "Express", "MQTT", "ESP32-C3"],
+  },
+  {
+    year: "2025",
+    title: "Stage académique — Conception logicielle",
+    org: "Maisoft",
+    type: "Expérience",
+    description:
+      "Immersion dans une équipe de développement professionnelle. Méthodes Agile/Scrum, collaboration via Trello et Git/GitHub, et rédaction d'un rapport complet de stage d'ingénierie.",
+    tags: ["Agile / Scrum", "Trello", "Git / GitHub", "Rédaction technique"],
+  },
+  {
+    year: "2025",
+    title: "Compétition — Hackathon Genuka",
+    org: "LOKALINK · Équipe de 5",
+    type: "Distinction",
+    description:
+      "Conception et pitch de LOKALINK, plateforme web d'économie circulaire permettant aux entrepreneurs camerounais de louer du matériel haut de gamme sous-utilisé.",
+    tags: ["Design produit", "Pitch", "Économie circulaire"],
+  },
+  {
+    year: "2024 – 2025",
+    title: "Certificat Web & Mobile Development",
+    org: "GetSmarter Training Center",
+    type: "Formation",
+    description:
+      "Bootcamp fullstack intensif axé sur TypeScript et l'architecture logicielle moderne et scalable.",
+    tags: ["TypeScript", "Architecture applicative", "Fullstack"],
+  },
+  {
+    year: "2022 – aujourd'hui",
+    title: "Diplôme d'ingénieur — Génie logiciel",
+    org: "École nationale supérieure polytechnique de Douala",
+    type: "Formation",
+    description:
+      "Dernière année (niveau 5). Major de promotion en génie logiciel 3 pour 2024–2025. Parcours d'excellence académique.",
+    tags: ["Génie logiciel", "UML", "Algorithmique"],
+  },
+] as const;
+
+export const frSkills = [
+  {
+    title: "Cœur TypeScript",
+    icon: "code",
+    level: "Expertise principale",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Express",
+      "React",
+      "Next.js",
+      "React Native",
+      "API REST",
+      "Socket.IO",
+    ],
+  },
+  {
+    title: "UI & état",
+    icon: "layout",
+    level: "Expertise principale",
+    items: [
+      "Tailwind CSS",
+      "Redux Toolkit",
+      "Zustand",
+      "HTML5",
+      "CSS3",
+      "Accessibilité web",
+    ],
+  },
+  {
+    title: "Données",
+    icon: "database",
+    level: "Bases solides",
+    items: ["PostgreSQL", "Prisma ORM", "MySQL", "MongoDB", "EF Core"],
+  },
+  {
+    title: "Bases techniques",
+    icon: "server",
+    level: "Notions",
+    items: ["C#", ".NET", "ASP.NET Core", "Python", "FastAPI", "Rust", "Dart", "Flutter"],
+  },
+  {
+    title: "DevOps & systèmes",
+    icon: "terminal",
+    level: "Bases solides",
+    items: [
+      "Linux (Ubuntu, OpenEuler)",
+      "Docker",
+      "Git / GitHub",
+      "GitHub Actions",
+      "CI/CD",
+      "Vercel",
+      "Nginx",
+      "MQTT",
+      "WebRTC",
+    ],
+  },
+  {
+    title: "Pratiques",
+    icon: "compass",
+    level: "Notions",
+    items: [
+      "Agile / Scrum",
+      "UML",
+      "Tests unitaires (Vitest, pytest, xUnit)",
+      "Rédaction technique",
+    ],
+  },
+] as const;
+
+export const frLanguages = [
+  { name: "Français", level: "Langue maternelle", value: 100, note: "Natif" },
+  { name: "Anglais", level: "Professionnel — en progression", value: 55, note: "A2 → B2" },
+] as const;
+
+export const frReferences = [
+  {
+    name: "Dr Maka Maka Ebenezer",
+    role: "Chef du département Génie informatique, ENSPD",
+    phone: "+237 697 457 789",
+  },
+  {
+    name: "Dr Totto Philippe",
+    role: "Professeur de développement web, ENSPD",
+    phone: "+237 698 914 734",
+  },
+  {
+    name: "Mr Takougang Meranda",
+    role: "Expert Red Team & formateur en cybersécurité",
+    phone: "+237 691 80 66 17",
+  },
+] as const;
+
+export const frMarqueeItems = [
+  "TypeScript",
+  "Node.js",
+  "Express",
+  "React",
+  "Next.js",
+  "React Native",
+  "PostgreSQL",
+  "Prisma",
+  "Tailwind CSS",
+  "Socket.IO",
+  "C#",
+  ".NET",
+  "Python",
+  "Rust",
+  "Flutter",
+  "Docker",
+  "Linux",
+  "GitHub Actions",
+  "MQTT",
+  "WebRTC",
+] as const;
+
+export const frGithubExtras = [
+  {
+    name: "DataPipe",
+    description:
+      "Outil ETL en ligne de commande en Rust : sources CSV, JSON et délimitées, transformations TOML, validation de schémas et suite de tests.",
+    language: "Rust",
+    year: "2026",
+    href: "https://github.com/TSEFACKDEV/DATAPIPE",
+  },
+  {
+    name: "EDEN Payments",
+    description:
+      "Paiement mobile money construit avec Next.js, Prisma et l'API PawaPay — flux de paiement en ligne.",
+    language: "TypeScript",
+    year: "2026",
+    href: "https://github.com/TSEFACKDEV/pawapay",
+    live: "https://eden-payment.vercel.app",
+  },
+  {
+    name: "Soutenance ENSPD",
+    description:
+      "Planification de soutenances et gestion documentaire pour l'ENSPD, avec NextAuth, Prisma et Cloudinary.",
+    language: "TypeScript",
+    year: "2026",
+    href: "https://github.com/TSEFACKDEV/SOUTENANCE-ENSPD",
+    live: "https://soutenance-silk.vercel.app",
+  },
+  {
+    name: "Jojo Céramique",
+    description:
+      "Catalogue et vitrine commerciale pour un revendeur italien de carrelage au Cameroun.",
+    language: "Next.js",
+    year: "2026",
+    href: "https://github.com/TSEFACKDEV/jojo-ceramique",
+  },
+  {
+    name: "LOKALINK",
+    description:
+      "Plateforme d'économie circulaire née en hackathon : location de matériel professionnel sous-utilisé, API Express et client web.",
+    language: "JavaScript",
+    year: "2025",
+    href: "https://github.com/TSEFACKDEV/lokalin_server",
+  },
+] as const;
+
+export const techCameroonParagraphsFr = [
+  "L'informatique camerounaise s'est structurée autour de quelques pôles solides : les écoles d'ingénieurs de Douala et de Yaoundé, les startups du numérique, les directions informatiques d'entreprises et les projets publics de digitalisation. Le secteur ne manque pas de talents ; il manque surtout de produits bien conçus, déployés et maintenus dans la durée.",
+  "La formation d'ingénieur à l'ENSPD couvre l'algorithmique, les bases de données, l'architecture logicielle et la gestion de projet. Sur le terrain, cette base se confronte à d'autres réalités : connectivité variable, matériel modeste, besoins métier très concrets. C'est là que le métier devient intéressant — un logiciel qui fonctionne vraiment, sur le réseau disponible, avec les utilisateurs réels.",
+  "Les besoins les plus visibles concernent le développement web et mobile, les API de paiement mobile, la gestion des données, la cybersécurité et l'exploitation d'infrastructures. Les entreprises cherchent des profils d'ingénieur informatique capables de couvrir plusieurs couches : une interface claire, un backend fiable, un déploiement automatisé. C'est précisément le rôle d'un développeur fullstack, et c'est le positionnement que j'ai choisi comme ingénieur logiciel.",
+  "Travailler depuis Douala n'est plus une limite. Avec Git, GitHub Actions, Docker et des plateformes comme Vercel ou un VPS Linux, une équipe peut livrer depuis n'importe où. Le fuseau GMT+1 facilite la collaboration avec l'Europe et l'Afrique de l'Ouest, et le bilinguisme français-anglais ouvre les marchés d'Afrique centrale et anglophone.",
+  "Ce portfolio en est une démonstration : un site Next.js, un studio de contenu pour publier les projets, des études de cas détaillées et une plateforme de télémétrie. D'autres projets sont disponibles sur GitHub.",
+] as const;
+
+export const frProjectOverrides: Record<
+  string,
+  { subtitle: string; role: string; description: string; highlights: string[]; imageAlt?: string }
+> = {
+  checkgames: {
+    subtitle: "Le jeu de cartes camerounais, en ligne avec le monde.",
+    role: "Développeur fullstack & Flutter",
+    description:
+      "Check! Games! — le jeu de cartes camerounais du Macabo Noir, Cœur, Biscuit et Arachide — reconstruit pour Android et le web mobile avec Flutter. Un seul bouton trouve une table de joueurs connectés partout dans le monde ; l'hôte reste autoritaire et n'envoie à chaque joueur que sa propre main. XP, défis quotidiens, collection de dos de cartes, classements mondiaux, appels audio/vidéo WebRTC et tableau de bord admin complètent le produit.",
+    highlights: [
+      "Android et web mobile-first depuis une seule base de code Flutter",
+      "Matchmaking mondial automatique — aucun code de salon à partager",
+      "Hôte autoritaire : les mains privées ne transitent jamais par le relais",
+      "XP, défis quotidiens, collection de cartes, classements et KPI admin",
+    ],
+    imageAlt: "Écran de compte Check! Games!, thème table de cartes vert et or et fonctionnalités de matchmaking mondial",
+  },
+  fiscam: {
+    subtitle: "La clarté fiscale pour les commerçants camerounais.",
+    role: "Développeur fullstack · Projet en équipe",
+    description:
+      "PWA bilingue qui aide les commerçants camerounais à comprendre leurs obligations fiscales, suivre leurs paiements et conserver leurs justificatifs. Construite en équipe de quatre ; j'ai pris en charge le simulateur fiscal et la préparation de déclaration, les ventes et dépenses hors ligne, les factures avec TVA, l'aide guidée et l'annuaire des centres des impôts, ainsi que le back-office de règles versionnées et de supervision.",
+    highlights: [
+      "Simulateur IGS avec barème officiel, réductions CGA/CAC et source datée",
+      "Ventes et dépenses hors ligne, factures avec TVA 19,25 %",
+      "Règles fiscales versionnées et supervision dans le back-office admin",
+      "58 tests Vitest intégrés à GitHub Actions",
+    ],
+    imageAlt: "Page d'accueil FiscCam en français, héros vert demandant combien d'impôt un commerçant doit et bouton simulateur",
+  },
+  buyandsale: {
+    subtitle: "Une place de marché nationale, pensée pour le temps réel.",
+    role: "Développeur fullstack",
+    description:
+      "Place de marché camerounaise à grande échelle pour acheter et vendre en temps réel. J'ai construit l'API et l'expérience de bout en bout, avec des envois de médias sécurisés et un modèle de données pensé pour évoluer.",
+    highlights: [
+      "API REST avec contrats typés",
+      "Schéma Prisma et migrations",
+      "Pipeline média Cloudinary",
+    ],
+    imageAlt: "Page d'accueil BuyAndSale, grand héros orange et grille de catégories de produits",
+  },
+  "rigo-enzo": {
+    subtitle: "Un catalogue de concession qui reste à jour.",
+    role: "Développeur fullstack",
+    description:
+      "Vitrine commerciale et catalogue dynamique pour un concessionnaire automobile, offrant à l'équipe un moyen simple de publier et gérer l'inventaire en temps réel sans toucher au code.",
+    highlights: [
+      "Gestion de l'inventaire en temps réel",
+      "Modèle de contenu simple pour l'éditeur",
+      "Pages catalogue prêtes pour le SEO",
+    ],
+    imageAlt: "Page d'accueil Rigo & Enzo, héros violet avec une voiture et un panneau de recherche",
+  },
+  faucon: {
+    subtitle: "Télémétrie de flotte, du traceur à la tour de contrôle.",
+    role: "Développeur fullstack & IoT",
+    description:
+      "Plateforme de télémétrie de flotte construite de bout en bout. Un traceur ESP32-C3 publie en MQTT avec journal local, horloge GPS et modes adaptatifs WORK / MOVE / STANDBY. L'API Express et Prisma gère géofences, alertes, commandes signées HMAC et clés API propriétaire scopées. Une tour de contrôle Next.js en temps réel et une application mobile Expo complètent la chaîne.",
+    highlights: [
+      "Tour de contrôle Next.js en temps réel : position, replay de trajets, géofences et alertes",
+      "Firmware ESP32-C3 avec journal local, horloge GPS et modes de report adaptatifs",
+      "API propriétaire avec clés scopées et révocables et flux Socket.IO en lecture seule",
+      "Télémétrie MQTT et commandes distantes signées HMAC, de bout en bout",
+    ],
+    imageAlt: "Page d'accueil Faucon de télémétrie de flotte avec aperçu de carte",
+  },
+  locatcam: {
+    subtitle: "Le logement étudiant, de bout en bout.",
+    role: "Développeur fullstack",
+    description:
+      "Plateforme de logement pour les étudiants camerounais : API .NET 10 avec jetons JWT refresh, recherche géospatiale d'annonces, messagerie et modération, accompagnée d'une application Android .NET MAUI avec favoris hors ligne. Conteneurisée avec Docker et couverte par des tests unitaires.",
+    highlights: [
+      "Architecture propre et EF Core",
+      "Jetons JWT access + refresh",
+      "Application MAUI avec mode hors ligne",
+    ],
+  },
+  nkaplingua: {
+    subtitle: "L'accessibilité financière en trois langues camerounaises.",
+    role: "Développeur web & extension · Équipe ARTEMIS 237",
+    description:
+      "Extension navigateur qui traduit les interfaces financières numériques en fulfuldé, ewondo et douala sans modifier le site hôte et sans lire les champs sensibles. Le mode strict conserve solde, frais, PIN et OTP en français tant qu'un pack validé par un humain n'existe pas, et chaque action peut être annulée. Prépare le SAFINUM Innovate Challenge 2026 avec Team ARTEMIS 237.",
+    highlights: [
+      "Trois langues : fulfuldé, ewondo et douala, avec packs humains et statut explicite",
+      "Fonctionne dans Chrome (Manifest V3) et Firefox sans toucher à la page source",
+      "Le mode strict protège PIN, OTP, solde et frais d'une traduction automatique non validée",
+      "188/188 contrôles réussis sur le site de test officiel, avec restauration complète",
+    ],
+    imageAlt: "Extension NkapLingua sur une interface bancaire mobile money fictive en fulfuldé",
+  },
+  ecotrack: {
+    subtitle: "Optimiser la collecte des déchets à Douala.",
+    role: "Développeur backend",
+    description:
+      "Projet académique encadré pour la gestion de la collecte des déchets et l'optimisation des tournées à Douala. Analyse UML complète, puis implémentation MVC propre sur la stack MERN — aujourd'hui déployée en démo en ligne.",
+    highlights: [
+      "Analyse et modélisation UML complètes",
+      "Architecture MVC en TypeScript",
+      "Logique d'optimisation des tournées",
+    ],
+    imageAlt: "Page d'accueil EcoTrack, héros vert de collecte des déchets et appel à signaler une décharge",
+  },
+  task: {
+    subtitle: "Projets, personnes et échéances en une vue.",
+    role: "Développeur unique",
+    description:
+      "Application de gestion de projet et de collaboration avec attribution dynamique des tâches et calendrier interactif des échéances. Conçue, développée et livrée de bout en bout en solo.",
+    highlights: [
+      "Attribution dynamique des tâches",
+      "Calendrier interactif des échéances",
+      "Application Next.js rendue côté serveur",
+    ],
+  },
+  "ids-sprachschule": {
+    subtitle: "La maison numérique d'un centre de langues.",
+    role: "Développeur web",
+    description:
+      "Développement en cours de l'application web officielle d'un centre de langues allemand réputé à Yaoundé : cours, inscription et contenu institutionnel, avec une expérience bilingue.",
+    highlights: [
+      "Parcours de cours et d'inscription",
+      "Contenu bilingue",
+      "En développement actif",
+    ],
+    imageAlt: "Page d'accueil IDS Sprachschule, photographie plein écran d'étudiants et titre Learn German",
+  },
+  "dr-tchuiffon": {
+    subtitle: "La recherche, rendue accessible.",
+    role: "Développeur web",
+    description:
+      "Portfolio académique bilingue pour un chercheur universitaire de l'ENSPD, organisant cours, publications et ressources académiques dans un site accessible et sobrement élégant.",
+    highlights: [
+      "Structure bilingue",
+      "Recherche et publications",
+      "Mise en page accessible d'abord",
+    ],
+    imageAlt: "Page d'accueil du portfolio académique du Dr Tchuiffon Donald Raoul, portrait formel et présentation de recherche",
+  },
+  gestactes: {
+    subtitle: "Des actes administratifs traçables de la demande à la signature.",
+    role: "Développeur fullstack",
+    description:
+      "Parcours civique où un citoyen demande un acte administratif, un agent l'instruit, un valideur le signe, et le système l'archive avec une page de vérification publique. Le contenu des actes vit dans un dépôt GitHub privé : chaque modification laisse un commit, chaque validation passe par une pull request, et chaque acte signé porte une empreinte SHA-256.",
+    highlights: [
+      "Espaces par rôle pour citoyens, agents, valideurs et administrateurs",
+      "Piste d'audit Git : commits, pull requests et signatures SHA-256",
+      "Vérification publique par numéro de référence ou QR code",
+      "Suites pytest et Vitest intégrées à GitHub Actions",
+    ],
+    imageAlt: "Page d'accueil publique GestActes pour les actes administratifs à Douala",
+  },
+};

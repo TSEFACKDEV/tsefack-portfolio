@@ -2,8 +2,10 @@
 
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { frNavigation, frProfile } from "@/lib/content-fr";
+import { ThemeToggle } from "../theme-toggle";
 
 type FrHeaderProps = {
   /** When true the nav links are same-page anchors (pillar page). */
@@ -14,6 +16,10 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
+  const pathname = usePathname();
+  const enHref = pathname?.startsWith("/fr/work/")
+    ? pathname.replace(/^\/fr/, "")
+    : "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -36,7 +42,6 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
   }, [open]);
 
   useEffect(() => {
-    if (!onPillar) return;
     const sections = frNavigation
       .map((item) => document.getElementById(item.id))
       .filter((section): section is HTMLElement => section !== null);
@@ -52,7 +57,7 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [onPillar]);
+  }, []);
 
   const hrefFor = (id: string) => (onPillar ? `#${id}` : `/fr#${id}`);
 
@@ -108,10 +113,12 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle locale="fr" />
             <Link
-              href="/"
+              href={enHref}
               hrefLang="en"
-              className="hidden min-h-[44px] min-w-[44px] items-center justify-center border border-line px-3 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:inline-flex"
+              aria-label="English version"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-line px-2.5 font-display text-[12px] font-semibold tracking-[0.02em] text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent sm:px-3"
             >
               EN
             </Link>
@@ -191,7 +198,7 @@ export function FrHeader({ onPillar = false }: FrHeaderProps) {
                 </a>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted">
                   <Link
-                    href="/"
+                    href={enHref}
                     hrefLang="en"
                     className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-accent"
                   >

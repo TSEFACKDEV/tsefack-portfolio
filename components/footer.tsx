@@ -1,8 +1,47 @@
 import { ArrowUp, Languages, Mail } from "lucide-react";
 import { navigation, profile } from "@/lib/content";
+import { frNavigation, frProfile } from "@/lib/content-fr";
 import { GithubIcon, LinkedinIcon } from "./brand-icons";
 
-export function Footer() {
+type FooterProps = {
+  locale?: "en" | "fr";
+};
+
+const copy = {
+  en: {
+    blurb:
+      "Fullstack developer & software engineering student. Building considered products from Douala, Cameroon.",
+    menu: "Menu",
+    elsewhere: "Elsewhere",
+    email: "Email",
+    switchLabel: "Version française",
+    switchHref: "/fr",
+    switchLang: "fr",
+    top: "Back to top",
+    rights: "© 2026 Calvin Klein Tsefack. All rights reserved.",
+    built: "Designed & built with Next.js · Tailwind · Three.js",
+  },
+  fr: {
+    blurb:
+      "Développeur fullstack et étudiant ingénieur en génie logiciel. Des produits web, mobiles et des API pensés depuis Douala, au Cameroun.",
+    menu: "Navigation",
+    elsewhere: "Ailleurs",
+    email: "E-mail",
+    switchLabel: "English portfolio",
+    switchHref: "/",
+    switchLang: "en",
+    top: "Retour en haut",
+    rights: "© 2026 Calvin Klein Tsefack. Tous droits réservés.",
+    built: "Conçu et développé avec Next.js · Tailwind · Three.js",
+  },
+} as const;
+
+export function Footer({ locale = "en" }: FooterProps) {
+  const t = copy[locale];
+  const nav = locale === "fr" ? frNavigation : navigation;
+  const account = locale === "fr" ? frProfile : profile;
+  const homeHref = locale === "fr" ? "/fr" : "/";
+
   return (
     <footer className="relative border-t border-line">
       <div className="shell py-12">
@@ -18,22 +57,21 @@ export function Footer() {
               <span className="h-1.5 w-1.5 rotate-45 bg-accent transition-transform duration-150 ease-[var(--ease-out)] group-hover:scale-125" />
             </a>
             <p className="mt-3 max-w-xs text-[15px] leading-[1.7] text-muted">
-              Fullstack developer &amp; software engineering student. Building
-              considered products from Douala, Cameroon.
+              {t.blurb}
             </p>
             <p className="label mt-4 text-faint">
-              {profile.location} · {profile.timezone}
+              {account.location} · GMT+1
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-12 gap-y-8 sm:gap-x-20">
-            <nav aria-label="Footer">
-              <p className="label mb-2 text-faint">Menu</p>
+            <nav aria-label={t.menu}>
+              <p className="label mb-2 text-faint">{t.menu}</p>
               <ul>
-                {navigation.map((item) => (
+                {nav.map((item) => (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={`${homeHref}#${item.id}`}
                       className="link-underline inline-flex min-h-[44px] items-center text-[15px] text-muted transition-colors duration-150 hover:text-ink"
                     >
                       {item.label}
@@ -43,11 +81,11 @@ export function Footer() {
               </ul>
             </nav>
             <div>
-              <p className="label mb-2 text-faint">Elsewhere</p>
+              <p className="label mb-2 text-faint">{t.elsewhere}</p>
               <ul>
                 <li>
                   <a
-                    href={profile.linkedin}
+                    href={account.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted transition-colors duration-150 hover:text-ink"
@@ -58,7 +96,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={profile.github}
+                    href={account.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted transition-colors duration-150 hover:text-ink"
@@ -69,7 +107,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={`mailto:${profile.email}`}
+                    href={`mailto:${account.email}`}
                     className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted transition-colors duration-150 hover:text-ink"
                   >
                     <Mail
@@ -77,13 +115,13 @@ export function Footer() {
                       strokeWidth={1.7}
                       aria-hidden="true"
                     />
-                    Email
+                    {t.email}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="/fr"
-                    hrefLang="fr"
+                    href={t.switchHref}
+                    hrefLang={t.switchLang}
                     className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted transition-colors duration-150 hover:text-ink"
                   >
                     <Languages
@@ -91,16 +129,26 @@ export function Footer() {
                       strokeWidth={1.7}
                       aria-hidden="true"
                     />
-                    Version française
+                    {t.switchLabel}
                   </a>
                 </li>
+                {locale === "fr" && (
+                  <li>
+                    <a
+                      href="/fr/tech-cameroun"
+                      className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted transition-colors duration-150 hover:text-ink"
+                    >
+                      Tech au Cameroun
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>
 
           <a
             href="#top"
-            aria-label="Back to top"
+            aria-label={t.top}
             className="group grid h-11 w-11 shrink-0 place-items-center border border-line text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent"
           >
             <ArrowUp
@@ -112,10 +160,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Calvin Klein Tsefack. All rights reserved.</p>
-          <p className="label text-faint">
-            Designed &amp; built with Next.js · Tailwind · Motion
-          </p>
+          <p>{t.rights}</p>
+          <p className="label text-faint">{t.built}</p>
         </div>
       </div>
     </footer>

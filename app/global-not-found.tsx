@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#05080d",
+  colorScheme: "light dark",
+  themeColor: "#f3f6f8",
 };
 
 export default function GlobalNotFound() {
@@ -19,7 +19,7 @@ export default function GlobalNotFound() {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`dark ${fontClassName}`}
+      className={fontClassName}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

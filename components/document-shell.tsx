@@ -9,16 +9,15 @@ type DocumentShellProps = {
 
 /**
  * Shared <html>/<body> wrapper for the two root layouts (English and French).
- * One place for fonts, the dark-only colour scheme and the JSON-LD graph.
- * `dark` stays on <html> so legacy `dark:` utilities resolve to the accent
- * button style while sections are migrated to the HUD system.
+ * One place for fonts, the default-light theme boot script and the JSON-LD
+ * graph. The boot script adds `.dark` on <html> only when the visitor chose it.
  */
 export function DocumentShell({ lang, schema, children }: DocumentShellProps) {
   return (
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`dark ${fontClassName}`}
+      className={fontClassName}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

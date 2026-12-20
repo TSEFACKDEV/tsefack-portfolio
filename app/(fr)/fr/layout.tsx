@@ -1,4 +1,4 @@
-import { FrFooter } from "@/components/fr/fr-footer";
+import { Footer } from "@/components/footer";
 import { FrHeader } from "@/components/fr/fr-header";
 
 export default function FrSiteLayout({ children }: LayoutProps<"/fr">) {
@@ -14,7 +14,7 @@ export default function FrSiteLayout({ children }: LayoutProps<"/fr">) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <FrFooter />
+      <Footer locale="fr" />
     </div>
   );
 }

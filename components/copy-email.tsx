@@ -4,7 +4,11 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { profile } from "@/lib/content";
 
-export function CopyEmail() {
+type CopyEmailProps = {
+  locale?: "en" | "fr";
+};
+
+export function CopyEmail({ locale = "en" }: CopyEmailProps) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -21,7 +25,15 @@ export function CopyEmail() {
     <button
       type="button"
       onClick={copy}
-      aria-label={copied ? "Email address copied" : "Copy email address"}
+      aria-label={
+        locale === "fr"
+          ? copied
+            ? "Adresse e-mail copiée"
+            : "Copier l’adresse e-mail"
+          : copied
+            ? "Email address copied"
+            : "Copy email address"
+      }
       className="inline-flex h-11 w-11 items-center justify-center border border-line-strong bg-bg-soft text-muted transition-colors duration-150 hover:border-accent-line hover:text-accent"
     >
       {copied ? (
@@ -30,7 +42,11 @@ export function CopyEmail() {
         <Copy className="h-4 w-4" strokeWidth={1.6} />
       )}
       <span aria-live="polite" className="sr-only">
-        {copied ? "Email copied to clipboard" : ""}
+        {copied
+          ? locale === "fr"
+            ? "E-mail copié dans le presse-papiers"
+            : "Email copied to clipboard"
+          : ""}
       </span>
     </button>
   );
