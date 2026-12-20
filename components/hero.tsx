@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -10,7 +11,6 @@ import {
 } from "lucide-react";
 import { profile } from "@/lib/content";
 import { frProfile } from "@/lib/content-fr";
-import { HeroScene } from "./hero-scene";
 
 type HeroProps = {
   locale?: "en" | "fr";
@@ -30,9 +30,11 @@ const copy = {
     faucon: "Faucon",
     fauconHref: "/work/faucon",
     fauconAria: "Faucon case study",
-    hudTitle: "Faucon pipeline",
-    hudCoords: "Douala · 04°03′N 09°42′E",
-    pipelineEnd: "control tower",
+    photoTag: "TCK / Douala",
+    photoCoords: "Douala · 04°03′N 09°42′E",
+    photoAlt:
+      "Portrait of Calvin Klein Tsefack, fullstack developer in Douala, Cameroon",
+    photoCaption: "Fullstack Developer · Software Engineering Student",
   },
   fr: {
     availability: frProfile.availability,
@@ -47,9 +49,11 @@ const copy = {
     faucon: "Faucon",
     fauconHref: "/fr/work/faucon",
     fauconAria: "Étude de cas Faucon",
-    hudTitle: "Faucon pipeline",
-    hudCoords: "Douala · 04°03′N 09°42′E",
-    pipelineEnd: "tour de contrôle",
+    photoTag: "TCK / Douala",
+    photoCoords: "Douala · 04°03′N 09°42′E",
+    photoAlt:
+      "Portrait de Calvin Klein Tsefack, développeur fullstack à Douala, Cameroun",
+    photoCaption: "Développeur fullstack · Étudiant ingénieur en génie logiciel",
   },
 } as const;
 
@@ -171,12 +175,35 @@ export function Hero({ locale = "en" }: HeroProps) {
           </div>
 
           <div
-            className="hero-in relative"
+            className="hero-in relative order-first lg:order-none"
             style={{ "--d": "140ms" } as CSSProperties}
           >
             <div className="hud-frame hero-panel">
-              <div className="hud-frame-inner relative aspect-[1/0.94] sm:aspect-[5/4] lg:aspect-auto lg:h-[500px] xl:h-[544px]">
-                <HeroScene />
+              <div className="hud-frame-inner relative aspect-[1/0.94] overflow-hidden sm:aspect-[5/4] lg:aspect-auto lg:h-[500px] xl:h-[544px]">
+                <Image
+                  src="/portrait.jpg"
+                  alt={t.photoAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="object-cover object-[50%_22%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg via-bg/65 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-bg via-bg/15 to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-4 top-4 h-4 w-4 border-l border-t border-accent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-4 right-4 h-4 w-4 border-b border-r border-accent"
+                />
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
                   <div className="flex items-start justify-between gap-4">
@@ -185,23 +212,23 @@ export function Hero({ locale = "en" }: HeroProps) {
                         aria-hidden="true"
                         className="relative block h-3 w-3 before:absolute before:left-0 before:top-0 before:h-2 before:w-2 before:border-l before:border-t before:border-accent after:absolute after:bottom-0 after:right-0 after:h-2 after:w-2 after:border-b after:border-r after:border-accent"
                       />
-                      {t.hudTitle}
+                      {t.photoTag}
                     </span>
                     <span className="label text-right text-muted">
-                      {t.hudCoords}
+                      {t.photoCoords}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-line pt-4">
-                    <span className="label text-ink">ESP32-C3</span>
-                    <span aria-hidden="true" className="label text-accent">
-                      →
+                  <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
+                    <div>
+                      <p className="font-display text-[22px] font-semibold leading-none tracking-[-0.01em] text-ink sm:text-[25px]">
+                        Calvin Klein Tsefack
+                      </p>
+                      <p className="label mt-2 text-muted">{t.photoCaption}</p>
+                    </div>
+                    <span className="label hidden shrink-0 text-right text-faint sm:block">
+                      TCK / 01
                     </span>
-                    <span className="label text-ink">MQTT</span>
-                    <span aria-hidden="true" className="label text-accent">
-                      →
-                    </span>
-                    <span className="label text-ink">{t.pipelineEnd}</span>
                   </div>
                 </div>
               </div>
