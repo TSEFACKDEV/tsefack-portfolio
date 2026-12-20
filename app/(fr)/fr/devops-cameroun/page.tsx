@@ -107,11 +107,11 @@ const services = [
 
 const realisations = [
   {
-    title: "Faucon — télémétrie de flotte en production",
-    text: "Firmware ESP32-C3, broker MQTT, passerelle Socket.IO, tour de contrôle Next.js et application Expo. Le pipeline relie le matériel, le serveur et les utilisateurs en temps réel.",
+    title: "Faucon — télémétrie de conteneurs en production",
+    text: "Firmware ESP32-C3, broker MQTT, passerelle Socket.IO, API Express/Prisma, tour de contrôle Next.js, landing 3D et application Expo. Déployé sur VPS avec Nginx, TLS et CI/CD GitHub Actions.",
     href: "/work/faucon",
-    live: "https://faucon.169.58.69.36.sslip.io/",
-    tags: ["MQTT", "Socket.IO", "ESP32", "Next.js", "Expo"],
+    live: "https://faucon.77.216.226.166.sslip.io:8443/",
+    tags: ["MQTT", "Socket.IO", "ESP32", "Next.js", "Expo", "CI/CD"],
   },
   {
     title: "LocatCam — API conteneurisée",

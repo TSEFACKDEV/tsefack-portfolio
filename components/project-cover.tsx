@@ -132,7 +132,7 @@ export function ProjectCover({
   const categoryLabel = t.categories[project.category] ?? project.category;
   const imageAlt =
     locale === "fr" && project.slug === "faucon"
-      ? "Page d’accueil Faucon de télémétrie de flotte avec aperçu de carte"
+      ? "Page d’accueil Faucon de télémétrie de conteneurs avec scène 3D de port"
       : project.imageAlt ?? `${project.title} screenshot`;
 
   return (

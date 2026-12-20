@@ -23,7 +23,7 @@ export const profile = {
     "Final-year software engineering student (Level 5) at NHPSD and fullstack developer focused on the TypeScript ecosystem: Node.js, Express, React, Next.js and React Native. I also have working knowledge of C#/.NET, Python, Rust, Flutter, PostgreSQL and Linux.",
   bio: [
     "I am in my final year of software engineering at the National Higher Polytechnic School of Douala (Level 5), ranked first in my class for the 2024–2025 academic year. My work sits at the intersection of rigorous engineering and careful interface design: clean architecture underneath, quiet clarity on the surface.",
-    "My core stack is TypeScript, end to end: Node.js and Express on the server, React and Next.js on the web, React Native for mobile, with PostgreSQL, Prisma and Socket.IO alongside. That is where I am most confident and where I ship: Faucon (ESP32-C3 firmware, MQTT pipeline, Next.js control tower and Expo app), Check! Games! (a real-time multiplayer card game) and FiscCam (a fiscal PWA built with a team of four). With Team ARTEMIS 237 I also co-built NkapLingua, a browser extension that makes financial interfaces readable in Fulfulde, Ewondo and Duala. Beyond that I have working knowledge of C#/.NET, Python, Rust, Flutter/Dart, Docker and Linux, and I am learning more about systems, CI/CD and the Huawei enterprise ecosystem (openEuler, openGauss). In 2026 I qualified for the national phase of the Huawei ICT Competition, Computing Track.",
+    "My core stack is TypeScript, end to end: Node.js and Express on the server, React and Next.js on the web, React Native for mobile, with PostgreSQL, Prisma and Socket.IO alongside. That is where I am most confident and where I ship: Faucon (a live container-telemetry platform with ESP32-C3 firmware, MQTT pipeline, Next.js control tower and Expo app), Check! Games! (a real-time multiplayer card game) and FiscCam (a fiscal PWA built with a team of four). With Team ARTEMIS 237 I also co-built NkapLingua, a browser extension that makes financial interfaces readable in Fulfulde, Ewondo and Duala. Beyond that I have working knowledge of C#/.NET, Python, Rust, Flutter/Dart, Docker and Linux, and I am learning more about systems, CI/CD and the Huawei enterprise ecosystem (openEuler, openGauss). In 2026 I qualified for the national phase of the Huawei ICT Competition, Computing Track.",
     "Outside of code, I sing in a choir, read technical literature and follow football. I care about software that respects the people using it: fast, accessible, and built to last.",
   ],
 } as const;
@@ -78,15 +78,11 @@ export type Project = {
   highlights: string[];
 };
 
-/**
- * A linked demo is only presented as live when it is actually reachable.
- * Faucon's demo host is offline, so its case study is the destination.
- */
+/** A project is presented as live only when it exposes a demo URL. */
 export function liveHref(
-  project: Pick<Project, "slug" | "href">,
+  project: Pick<Project, "href">,
 ): string | undefined {
-  if (!project.href) return undefined;
-  return project.slug === "faucon" ? undefined : project.href;
+  return project.href || undefined;
 }
 
 export type GithubExtra = {
@@ -200,11 +196,11 @@ export const experience = [
   },
   {
     year: "2026",
-    title: "Faucon — Fleet Telemetry Platform",
+    title: "Faucon — Container Telemetry Platform",
     org: "Fullstack & IoT project",
     type: "Project",
     description:
-      "Built a complete fleet-telemetry chain: ESP32-C3 tracker firmware publishing over MQTT, an Express and Prisma API with geofences and HMAC-signed commands, a real-time Next.js control tower and an Expo mobile app.",
+      "Built and shipped a live container-telemetry platform: ESP32-C3 tracker firmware with GPS clock, local journal and Hall tamper sensor over MQTT, an Express and Prisma API with geofences, HMAC-signed commands and scoped owner keys, a real-time Next.js control tower with a 3D landing, and an Expo Android app.",
     tags: ["TypeScript", "Next.js", "Express", "MQTT", "ESP32-C3"],
   },
   {
@@ -323,7 +319,7 @@ export const languages = [
 
 export const currently = [
   { label: "Shipping", value: "Check! Games! and FiscCam" },
-  { label: "Building", value: "Faucon — fleet telemetry platform" },
+  { label: "Shipping", value: "Faucon — container telemetry, live" },
   { label: "Finishing", value: "Engineering degree, final year (Level 5)" },
   { label: "Learning", value: "Rust, .NET & distributed systems" },
 ] as const;
@@ -386,7 +382,7 @@ export const techCameroonParagraphs = [
   "Engineering training at NHPSD covers algorithms, databases, software architecture and project management. In the field, that foundation meets other realities: variable connectivity, modest hardware and very concrete business needs. That is where the job gets interesting — software that actually works, on the available network, with real users.",
   "The most visible needs are web and mobile development, mobile-money APIs, data management, cybersecurity and infrastructure operations. Companies look for software engineers who can cover several layers: a clear interface, a reliable backend and an automated deployment. That is precisely the role of a fullstack developer, and the position I have chosen as a software engineer.",
   "Working from Douala is no longer a limitation. With Git, GitHub Actions, Docker and platforms such as Vercel or a Linux VPS, a team can ship from anywhere. The GMT+1 time zone makes collaboration with Europe and West Africa easier, and French-English bilingualism opens Central and Anglophone African markets.",
-  "This portfolio is a demonstration of that: a Next.js site, a content studio to publish projects, detailed case studies and a fleet-telemetry platform. More projects are available on GitHub.",
+  "This portfolio is a demonstration of that: a Next.js site, a content studio to publish projects, detailed case studies and a live container-telemetry platform. More projects are available on GitHub.",
 ] as const;
 
 export const faqPillarEn: FaqItem[] = [

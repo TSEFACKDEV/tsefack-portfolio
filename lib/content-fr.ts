@@ -96,10 +96,10 @@ export const frProjects: FrProject[] = [
   {
     slug: "faucon",
     title: "Faucon",
-    tag: "Télémétrie de flotte · projet complet",
+    tag: "Télémétrie de conteneurs · en ligne",
     description:
-      "Plateforme de suivi de flotte en temps réel : firmware ESP32-C3, pipeline MQTT et Socket.IO, tour de contrôle Next.js et application mobile Expo.",
-    stack: ["ESP32-C3", "MQTT", "Socket.IO", "Next.js", "Expo"],
+      "Plateforme de suivi de conteneurs en temps réel : firmware ESP32-C3, pipeline MQTT et Socket.IO, tour de contrôle Next.js, landing 3D Three.js et application Android Expo.",
+    stack: ["ESP32-C3", "MQTT", "Socket.IO", "Next.js", "Expo", "Three.js"],
   },
   {
     slug: "locatcam",
@@ -136,9 +136,9 @@ export const frTimeline = [
   },
   {
     year: "2026",
-    title: "Faucon — plateforme de télémétrie de flotte",
+    title: "Faucon — plateforme de télémétrie de conteneurs",
     detail:
-      "Conception du firmware, du pipeline temps réel et des interfaces web et mobiles de suivi de flotte.",
+      "Conception du firmware, du pipeline temps réel, de la landing 3D et des interfaces web et mobiles de suivi de conteneurs, déployée en production.",
   },
   {
     year: "2025",
@@ -229,7 +229,7 @@ export const faqDevops: FaqItem[] = [
   {
     question: "Quelle expérience a-t-il de l'infrastructure ?",
     answer:
-      "Il a déployé Faucon, une plateforme de télémétrie temps réel (firmware ESP32-C3, broker MQTT, Socket.IO, Next.js, Expo), conteneurisé l'API LocatCam avec Docker, et mis en ligne plusieurs applications Next.js. Il travaille sur Linux (Ubuntu, openEuler) et utilise Git/GitHub Actions au quotidien.",
+      "Il a déployé Faucon en production sur un VPS Linux : CI/CD GitHub Actions, Nginx, TLS Let's Encrypt, PM2 et PostgreSQL, avec un firmware ESP32-C3, un broker MQTT et une API Express/Prisma en temps réel. Il a aussi conteneurisé l'API LocatCam avec Docker et mis en ligne plusieurs applications Next.js. Il travaille sur Linux (Ubuntu, OpenEuler) et utilise Git/GitHub Actions au quotidien.",
   },
   {
     question: "Peut-il intervenir sur un serveur existant ?",
@@ -252,7 +252,7 @@ export const frContact = {
 
 export const frBio = [
   "Je suis en dernière année de génie logiciel à l'École nationale supérieure polytechnique de Douala (niveau 5), major de ma promotion pour l'année académique 2024–2025. Mon travail se situe à l'intersection d'une ingénierie rigoureuse et d'une interface soignée : une architecture propre en dessous, une clarté calme en surface.",
-  "Ma stack cœur est TypeScript, de bout en bout : Node.js et Express côté serveur, React et Next.js côté web, React Native côté mobile, avec PostgreSQL, Prisma et Socket.IO. C'est là que je suis le plus à l'aise et que je livre : Faucon (firmware ESP32-C3, pipeline MQTT, tour de contrôle Next.js et application Expo), Check! Games! (jeu de cartes multijoueur en temps réel) et FiscCam (PWA fiscale construite en équipe de quatre). Avec Team ARTEMIS 237, j'ai aussi co-construit NkapLingua, une extension navigateur qui rend les interfaces financières lisibles en fulfuldé, ewondo et douala. À côté, j'ai des bases en C#/.NET, Python, Rust, Flutter/Dart, Docker et Linux, et j'apprends davantage sur les systèmes, la CI/CD et l'écosystème Huawei (openEuler, openGauss). En 2026, je me suis qualifié pour la phase nationale du Huawei ICT Competition, parcours Computing.",
+  "Ma stack cœur est TypeScript, de bout en bout : Node.js et Express côté serveur, React et Next.js côté web, React Native côté mobile, avec PostgreSQL, Prisma et Socket.IO. C'est là que je suis le plus à l'aise et que je livre : Faucon (plateforme de télémétrie de conteneurs en production : firmware ESP32-C3, pipeline MQTT, tour de contrôle Next.js et application Expo), Check! Games! (jeu de cartes multijoueur en temps réel) et FiscCam (PWA fiscale construite en équipe de quatre). Avec Team ARTEMIS 237, j'ai aussi co-construit NkapLingua, une extension navigateur qui rend les interfaces financières lisibles en fulfuldé, ewondo et douala. À côté, j'ai des bases en C#/.NET, Python, Rust, Flutter/Dart, Docker et Linux, et j'apprends davantage sur les systèmes, la CI/CD et l'écosystème Huawei (openEuler, openGauss). En 2026, je me suis qualifié pour la phase nationale du Huawei ICT Competition, parcours Computing.",
   "En dehors du code, je chante en chorale, lis de la littérature technique et suis le football. J'aime un logiciel qui respecte les personnes qui l'utilisent : rapide, accessible et construit pour durer.",
 ] as const;
 
@@ -273,7 +273,7 @@ export const frStats = [
 
 export const frCurrently = [
   { label: "En cours", value: "Check! Games! et FiscCam" },
-  { label: "Construction", value: "Faucon — plateforme de télémétrie" },
+  { label: "En production", value: "Faucon — télémétrie de conteneurs" },
   { label: "Diplôme", value: "Génie logiciel, dernière année (niveau 5)" },
   { label: "Apprentissage", value: "Rust, .NET et systèmes distribués" },
 ] as const;
@@ -299,12 +299,12 @@ export const frExperience = [
   },
   {
     year: "2026",
-    title: "Faucon — Plateforme de télémétrie de flotte",
-    org: "Projet fullstack & IoT",
+    title: "Faucon — Plateforme de télémétrie de conteneurs",
+    org: "Projet fullstack & IoT · en production",
     type: "Projet",
     description:
-      "Chaîne complète de télémétrie : firmware ESP32-C3 publiant en MQTT, API Express et Prisma avec géofences et commandes signées HMAC, tour de contrôle Next.js en temps réel et application mobile Expo.",
-    tags: ["TypeScript", "Next.js", "Express", "MQTT", "ESP32-C3"],
+      "Plateforme live de suivi de conteneurs : firmware ESP32-C3 avec journal local et capteur Hall (arrachement), API Express et Prisma avec géofences et commandes signées HMAC, tour de contrôle Next.js temps réel, landing 3D Three.js et application Android Expo.",
+    tags: ["TypeScript", "Next.js", "Express", "MQTT", "Three.js", "ESP32-C3"],
   },
   {
     year: "2025",
@@ -522,9 +522,9 @@ export const frProjectOverrides: Record<
     subtitle: "Le jeu de cartes camerounais, en ligne avec le monde.",
     role: "Développeur fullstack & Flutter",
     description:
-      "Check! Games! — le jeu de cartes camerounais du Macabo Noir, Cœur, Biscuit et Arachide — reconstruit pour Android et le web mobile avec Flutter. Un seul bouton trouve une table de joueurs connectés partout dans le monde ; l'hôte reste autoritaire et n'envoie à chaque joueur que sa propre main. XP, défis quotidiens, collection de dos de cartes, classements mondiaux, appels audio/vidéo WebRTC et tableau de bord admin complètent le produit.",
+      "Check! Games! — le jeu de cartes camerounais du Macabo Noir, Cœur, Biscuit et Arachide — reconstruit pour Android et le web mobile avec Flutter. Un seul bouton trouve une table de joueurs connectés partout dans le monde, et Android propose aussi une table Wi-Fi locale sans Internet. L'hôte reste autoritaire et n'envoie à chaque joueur que sa propre main. XP, défis quotidiens, collection de dos de cartes, classements mondiaux, appels audio/vidéo WebRTC et tableau de bord admin complètent le produit.",
     highlights: [
-      "Android et web mobile-first depuis une seule base de code Flutter",
+      "Android et web mobile-first depuis une seule base de code Flutter, avec table Wi-Fi locale sans Internet",
       "Matchmaking mondial automatique — aucun code de salon à partager",
       "Hôte autoritaire : les mains privées ne transitent jamais par le relais",
       "XP, défis quotidiens, collection de cartes, classements et KPI admin",
@@ -569,17 +569,18 @@ export const frProjectOverrides: Record<
     imageAlt: "Page d'accueil Rigo & Enzo, héros violet avec une voiture et un panneau de recherche",
   },
   faucon: {
-    subtitle: "Télémétrie de flotte, du traceur à la tour de contrôle.",
+    subtitle: "Télémétrie de conteneurs, du port au dépôt.",
     role: "Développeur fullstack & IoT",
     description:
-      "Plateforme de télémétrie de flotte construite de bout en bout. Un traceur ESP32-C3 publie en MQTT avec journal local, horloge GPS et modes adaptatifs WORK / MOVE / STANDBY. L'API Express et Prisma gère géofences, alertes, commandes signées HMAC et clés API propriétaire scopées. Une tour de contrôle Next.js en temps réel et une application mobile Expo complètent la chaîne.",
+      "Plateforme de télémétrie de conteneurs pensée pour les corridors africains. Un traceur basse consommation ESP32-C3 publie position, cap, batterie et état du capteur Hall en MQTT, conserve un journal local en zone blanche et déclenche une alerte d’arrachement. Une API Express et Prisma gère géofences, alertes, commandes signées HMAC, clés propriétaire scopées et historique ; une tour de contrôle Next.js temps réel, une landing 3D Three.js, une application Android Expo et une console admin de diagnostic complètent la chaîne.",
     highlights: [
-      "Tour de contrôle Next.js en temps réel : position, replay de trajets, géofences et alertes",
-      "Firmware ESP32-C3 avec journal local, horloge GPS et modes de report adaptatifs",
-      "API propriétaire avec clés scopées et révocables et flux Socket.IO en lecture seule",
-      "Télémétrie MQTT et commandes distantes signées HMAC, de bout en bout",
+      "Tour de contrôle Next.js temps réel : positions, cap, historique, géofences et alertes d’arrachement",
+      "Traceur ESP32-C3 avec horloge GPS, journal local, capteur Hall et modes adaptatifs WORK / MOVE / STANDBY",
+      "Clés API propriétaire scopées actives jusqu’à révocation et flux Socket.IO en lecture seule",
+      "Déploiement VPS en production : Nginx, TLS Let’s Encrypt sur :8443, PM2 et CI/CD GitHub Actions",
+      "Web bilingue FR/EN avec landing 3D Three.js et application Android Expo (v1.0.2)",
     ],
-    imageAlt: "Page d'accueil Faucon de télémétrie de flotte avec aperçu de carte",
+    imageAlt: "Page d’accueil Faucon de télémétrie de conteneurs avec scène 3D de port et promesse de suivi temps réel",
   },
   locatcam: {
     subtitle: "Le logement étudiant, de bout en bout.",

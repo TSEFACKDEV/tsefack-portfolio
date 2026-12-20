@@ -10,17 +10,32 @@
     />
     <title>Calvin Klein Tsefack — CV Développeur Fullstack</title>
     <style>
+      @font-face {
+        font-family: "Chakra Petch";
+        src: url("fonts/chakra-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: block;
+      }
+
+      @font-face {
+        font-family: "Chakra Petch";
+        src: url("fonts/chakra-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: block;
+      }
+
       :root {
-        --ink: #0b1118;
-        --muted: #2f3d48;
-        --soft: #5a6b78;
-        --accent: #0a6b92;
-        --accent-dim: #0a6b92;
-        --amber: #a45a0c;
-        --wash: #f0f6f9;
-        --rule: #d3e1e8;
+        --ink: #101820;
+        --muted: #3b4752;
+        --soft: #64727e;
+        --accent: #0a668a;
+        --accent-dark: #074f6b;
+        --accent-soft: #eef6fa;
+        --accent-line: #b9d7e4;
+        --line: #dbe6ec;
         --paper: #ffffff;
-        --sep: #8aa1af;
       }
 
       * {
@@ -29,7 +44,7 @@
 
       @page {
         size: A4;
-        margin: 8.5mm 13mm 8.5mm;
+        margin: 8mm 13mm 8mm;
         background: #ffffff;
       }
 
@@ -43,8 +58,8 @@
         background: var(--paper);
         color: var(--ink);
         font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
-        font-size: 9.3pt;
-        line-height: 1.36;
+        font-size: 8.85pt;
+        line-height: 1.43;
       }
 
       a {
@@ -54,19 +69,46 @@
 
       /* Header */
       .header {
-        background: var(--wash);
-        border: 0.75pt solid var(--rule);
-        border-left: 3.5pt solid var(--accent);
-        padding: 8.5pt 12pt 8pt;
-        margin-bottom: 2pt;
+        background: linear-gradient(135deg, #f3f9fc 0%, #ffffff 72%);
+        border: 0.75pt solid var(--line);
+        border-top: 3pt solid var(--accent);
+        padding: 8pt 12pt 7.5pt 13pt;
+        margin-bottom: 4pt;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        gap: 12pt;
+      }
+
+      .monogram {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38pt;
+        height: 38pt;
+        flex: none;
+        background: var(--accent);
+        color: #ffffff;
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 12pt;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1;
+      }
+
+      .identity {
+        flex: 1;
+        min-width: 0;
       }
 
       h1 {
         margin: 0;
-        font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
-        font-size: 26pt;
-        line-height: 1.02;
-        font-weight: 700;
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 24.5pt;
+        line-height: 1;
+        font-weight: 600;
         letter-spacing: -0.012em;
         color: var(--ink);
       }
@@ -76,48 +118,43 @@
       }
 
       .headline {
-        margin: 5pt 0 0;
-        font-size: 9pt;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--accent);
+        margin: 4.5pt 0 0;
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 9.1pt;
+        font-weight: 500;
+        letter-spacing: 0.025em;
         line-height: 1.35;
+        color: var(--accent-dark);
       }
 
       .contact {
-        margin: 6pt 0 0;
-        font-size: 8.7pt;
-        line-height: 1.5;
+        margin: 8pt 0 0;
+        padding-top: 7pt;
+        border-top: 0.75pt solid var(--line);
+        font-size: 8pt;
+        line-height: 1.55;
         color: var(--muted);
-      }
-
-      .contact a {
-        color: var(--muted);
-      }
-
-      .contact span {
-        white-space: nowrap;
       }
 
       .sep {
-        color: var(--sep);
-        padding: 0 1pt;
+        color: var(--accent-line);
+        padding: 0 2pt;
       }
 
       /* Sections */
       section {
-        margin-top: 8pt;
+        margin-top: 9.3pt;
       }
 
       h2 {
-        margin: 0 0 4pt;
-        padding-bottom: 2.5pt;
-        border-bottom: 1pt solid var(--rule);
-        font-size: 8.7pt;
-        line-height: 1.2;
-        font-weight: 700;
-        letter-spacing: 0.02em;
+        margin: 0 0 4.8pt;
+        padding-bottom: 2.2pt;
+        border-bottom: 0.75pt solid var(--line);
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 8.9pt;
+        line-height: 1.25;
+        font-weight: 600;
+        letter-spacing: 0.035em;
         text-transform: uppercase;
         color: var(--accent);
         break-after: avoid;
@@ -127,10 +164,10 @@
       h2::before {
         content: "";
         display: inline-block;
-        width: 11pt;
-        height: 2pt;
-        margin-right: 5pt;
-        vertical-align: 2pt;
+        width: 3pt;
+        height: 10pt;
+        margin-right: 6pt;
+        vertical-align: -1.5pt;
         background: var(--accent);
       }
 
@@ -139,41 +176,50 @@
       }
 
       .summary {
-        font-size: 9.4pt;
-        line-height: 1.44;
-        color: var(--ink);
+        font-size: 8.95pt;
+        line-height: 1.46;
+        color: #1c2731;
       }
 
       /* Skills */
       .skills {
-        margin: 0;
-        background: var(--wash);
-        border: 0.75pt solid var(--rule);
-        border-left: 2pt solid var(--accent);
-        padding: 7pt 9pt;
+        background: var(--accent-soft);
+        border: 0.75pt solid #d3e5ee;
+        border-left: 2.5pt solid var(--accent);
+        padding: 5pt 10pt;
       }
 
       .skill-row {
-        margin: 0 0 2.4pt;
-        font-size: 8.9pt;
-        line-height: 1.38;
+        display: grid;
+        grid-template-columns: 124pt 1fr;
+        column-gap: 8pt;
+        margin: 0;
+        padding: 2.7pt 0;
+        border-bottom: 0.5pt solid #dbe9f0;
+        font-size: 8.25pt;
+        line-height: 1.4;
         color: var(--muted);
       }
 
       .skill-row:last-child {
-        margin-bottom: 0;
+        border-bottom: none;
+        padding-bottom: 1pt;
       }
 
       .skill-row strong {
-        color: var(--ink);
-        font-weight: 700;
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 7.7pt;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--accent-dark);
       }
 
       /* Entries */
       .entry {
-        margin: 0 0 5pt;
-        padding-left: 8pt;
-        border-left: 1.5pt solid var(--rule);
+        margin: 0 0 5.5pt;
+        padding-left: 11pt;
+        border-left: 1pt solid var(--line);
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -184,50 +230,55 @@
 
       h3 {
         margin: 0;
-        font-size: 9.9pt;
-        line-height: 1.3;
+        font-size: 9.3pt;
+        line-height: 1.32;
         font-weight: 700;
+        letter-spacing: -0.005em;
         color: var(--ink);
       }
 
       .meta {
-        margin: 1pt 0 0;
-        font-size: 8.4pt;
+        margin: 1.5pt 0 0;
+        font-size: 8pt;
         line-height: 1.4;
         color: var(--soft);
       }
 
       .meta strong {
-        color: var(--ink);
-        font-weight: 700;
+        color: var(--accent-dark);
+        font-weight: 600;
       }
 
       .meta strong.status {
-        color: var(--amber);
+        color: var(--accent);
       }
 
       .tech {
-        margin: 2.5pt 0 0;
-        font-size: 8.3pt;
-        line-height: 1.38;
+        margin: 3pt 0 0;
+        font-size: 8pt;
+        line-height: 1.4;
         color: var(--soft);
       }
 
       .tech strong {
+        font-family: "Chakra Petch", Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
         color: var(--accent);
-        font-weight: 700;
       }
 
       ul {
-        margin: 2.5pt 0 0;
-        padding-left: 12pt;
+        margin: 3pt 0 0;
+        padding-left: 10pt;
       }
 
       li {
-        margin: 0 0 1.2pt;
+        margin: 0 0 1.5pt;
         padding-left: 1pt;
-        font-size: 9.05pt;
-        line-height: 1.36;
+        font-size: 8.5pt;
+        line-height: 1.4;
         color: var(--muted);
       }
 
@@ -236,7 +287,7 @@
       }
 
       li::marker {
-        color: var(--accent-dim);
+        color: var(--accent);
       }
 
       /* Education / awards */
@@ -247,11 +298,11 @@
       }
 
       .compact-list li {
-        margin: 0 0 3pt;
-        padding: 0 0 0 8pt;
-        border-left: 1.5pt solid var(--rule);
-        font-size: 9.1pt;
-        line-height: 1.38;
+        position: relative;
+        margin: 0 0 4pt;
+        padding: 0 0 0 11pt;
+        font-size: 8.65pt;
+        line-height: 1.44;
         color: var(--muted);
         break-inside: avoid;
       }
@@ -260,18 +311,29 @@
         margin-bottom: 0;
       }
 
+      .compact-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 4.4pt;
+        width: 4pt;
+        height: 4pt;
+        background: var(--accent);
+        transform: rotate(45deg);
+      }
+
       .compact-list strong {
         color: var(--ink);
+        font-weight: 600;
       }
 
       .additional {
-        margin: 3.5pt 0 0;
-        padding: 4pt 8pt;
-        background: var(--wash);
-        border: 0.75pt solid var(--rule);
-        border-left: 2pt solid var(--accent-dim);
-        font-size: 8.6pt;
-        line-height: 1.4;
+        margin: 4pt 0 0;
+        padding: 5pt 9pt;
+        background: #f6fafc;
+        border-left: 2pt solid var(--accent);
+        font-size: 8.15pt;
+        line-height: 1.45;
         color: var(--soft);
       }
 
@@ -282,10 +344,15 @@
   </head>
   <body>
     <header class="header">
-      <h1>Calvin Klein <span>Tsefack</span></h1>
-      <p class="headline">
-        Développeur Fullstack | Ingénieur logiciel en formation (dernière année)
-      </p>
+      <div class="header-top">
+        <div class="monogram" aria-hidden="true">TCK</div>
+        <div class="identity">
+          <h1>Calvin Klein <span>Tsefack</span></h1>
+          <p class="headline">
+            Développeur Fullstack | Ingénieur logiciel en formation (dernière année)
+          </p>
+        </div>
+      </div>
       <p class="contact">
         Douala, Cameroun
         <span class="sep">|</span>
@@ -314,7 +381,7 @@
           Next.js et React Native. Plus de 12 produits web, mobiles et API conçus
           et livrés, dont un jeu de cartes multijoueur en ligne, une PWA de
           gestion fiscale pour les commerçants camerounais et une plateforme IoT
-          de télémétrie de flotte. Qualifié pour la phase nationale du Huawei
+          de télémétrie de conteneurs en production. Qualifié pour la phase nationale du Huawei
           ICT Competition 2026 (parcours Computing). Le plus solide en TypeScript
           de bout en bout ; bases en C#/.NET, Python, Rust, Flutter, PostgreSQL,
           Docker et Linux.
@@ -440,28 +507,28 @@
         <article class="entry">
           <h3>Faucon — Développeur Fullstack &amp; IoT</h3>
           <p class="meta">
-            github.com/TSEFACKDEV/faucon-api · 2026
+            <strong class="status">En ligne</strong> ·
+            github.com/TSEFACKDEV/faucon-api · 2026–aujourd’hui
           </p>
           <ul>
             <li>
-              Construit une plateforme complète de télémétrie de flotte :
-              firmware ESP32-C3 avec horloge GPS, journal local et modes de
-              report adaptatifs WORK/MOVE/STANDBY via MQTT.
+              Conçu et livré une plateforme live de télémétrie de conteneurs :
+              traceur ESP32-C3 avec horloge GPS, journal local, capteur Hall
+              (arrachement) et modes adaptatifs WORK/MOVE/STANDBY via MQTT.
             </li>
             <li>
-              Développé une API Express et Prisma : géofences, alertes,
-              commandes distantes signées HMAC et clés API propriétaire scopées
-              et révocables.
+              API Express et Prisma : géofences, alertes, commandes signées
+              HMAC et clés propriétaire scopées et révocables ; tour de contrôle
+              Next.js, landing 3D Three.js et application Android Expo (v1.0.2).
             </li>
             <li>
-              Livré une tour de contrôle Next.js temps réel (positions, replay
-              de trajets, géofences, alertes) et une application mobile Expo via
-              Socket.IO et MQTT.
+              Déployé en production sur un VPS Linux : Nginx, TLS Let’s Encrypt
+              sur :8443, PM2 et CI/CD GitHub Actions.
             </li>
           </ul>
           <p class="tech">
             <strong>Technologies :</strong> Next.js, React Native, Express,
-            Prisma, PostgreSQL, MQTT, Socket.IO, ESP32-C3
+            Prisma, PostgreSQL, MQTT, Socket.IO, ESP32-C3, Three.js, Docker
           </p>
         </article>
 

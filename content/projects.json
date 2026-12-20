@@ -7,7 +7,7 @@
     "year": "2026 – Present",
     "role": "Fullstack & Flutter Developer",
     "category": "Ongoing",
-    "description": "Check! Games! — the Cameroonian card game of Macabo Noir, Cœur, Biscuit and Arachide — rebuilt for Android and the mobile web with Flutter. One button finds a table of connected players worldwide; the host stays authoritative and only ever sends each player their own hand. XP, daily challenges, card-back collection, global leaderboards, WebRTC voice and video, and an admin dashboard complete the product.",
+    "description": "Check! Games! — the Cameroonian card game of Macabo Noir, Cœur, Biscuit and Arachide — rebuilt for Android and the mobile web with Flutter. One button finds a table of connected players worldwide, and Android also exposes a local Wi-Fi table without internet. The host stays authoritative and only ever sends each player their own hand. XP, daily challenges, card-back collection, global leaderboards, WebRTC voice and video, and an admin dashboard complete the product.",
     "stack": [
       "Flutter",
       "Dart",
@@ -26,14 +26,14 @@
     "imageAlt": "Check! Games! account screen, with the green and gold card-table theme and worldwide matchmaking features",
     "domain": "checkgames · live",
     "highlights": [
-      "Android and mobile-first web from one Flutter codebase",
+      "Android and mobile-first web from one Flutter codebase, with a local Wi-Fi table without internet",
       "Automatic worldwide matchmaking — no room code to share",
       "Authoritative host: private hands never transit the relay",
       "XP, daily challenges, card collection, leaderboards and admin KPIs"
     ],
     "published": true,
     "createdAt": "2026-12-19T17:00:00.000Z",
-    "updatedAt": "2026-12-19T17:00:00.000Z"
+    "updatedAt": "2026-12-20T09:00:00.000Z"
   },
   {
     "slug": "fiscam",
@@ -142,11 +142,11 @@
     "slug": "faucon",
     "index": "03",
     "title": "Faucon",
-    "subtitle": "Fleet telemetry, from tracker to control tower.",
+    "subtitle": "Container telemetry, from port to depot.",
     "year": "2026 – Present",
     "role": "Fullstack & IoT Developer",
     "category": "Ongoing",
-    "description": "A fleet-telemetry platform built end to end. An ESP32-C3 tracker publishes over MQTT with a local journal, GPS clock and adaptive WORK / MOVE / STANDBY modes. The Express and Prisma API handles geofences, alerts, HMAC-signed commands and scoped owner API keys. A real-time Next.js control tower and an Expo mobile app complete the chain.",
+    "description": "A container-telemetry platform built for African corridors. A low-power ESP32-C3 tracker publishes position, heading, battery and Hall sensor state over MQTT, keeps a local journal through white zones and raises a tamper alert when detached. An Express and Prisma API handles geofences, alerts, HMAC-signed commands, scoped owner API keys and history; a real-time Next.js control tower, a 3D landing experience in Three.js, an Expo Android app and an admin diagnostics console complete the chain.",
     "stack": [
       "Next.js",
       "React Native",
@@ -155,25 +155,29 @@
       "PostgreSQL",
       "MQTT",
       "Socket.IO",
-      "ESP32-C3"
+      "ESP32-C3",
+      "Three.js",
+      "Docker",
+      "GitHub Actions"
     ],
     "repo": "https://github.com/TSEFACKDEV/faucon-api",
     "featured": true,
     "glyph": "F",
     "cover": "midnight",
     "highlights": [
-      "Real-time Next.js control tower: position, trip replay, geofences and alerts",
-      "ESP32-C3 firmware with local journal, GPS clock and adaptive reporting modes",
-      "Owner API with scoped, revocable keys and read-only Socket.IO stream",
-      "MQTT telemetry and HMAC-signed remote commands, end to end"
+      "Real-time Next.js control tower: live positions, heading, history, geofences and tamper alerts",
+      "ESP32-C3 tracker with GPS clock, local journal, Hall detach sensor and adaptive WORK / MOVE / STANDBY modes",
+      "Scoped owner API keys that stay active until revoked, plus a read-only Socket.IO stream",
+      "Production VPS deployment: Nginx, Let's Encrypt TLS on :8443, PM2 and GitHub Actions CI/CD",
+      "Bilingual FR/EN web with an immersive Three.js landing, and an Expo Android app (v1.0.2)"
     ],
     "published": true,
     "createdAt": "2026-10-24T10:00:00.000Z",
-    "updatedAt": "2026-11-18T09:00:00.000Z",
-    "href": "https://faucon.169.58.69.36.sslip.io/",
-    "image": "/work/faucon.jpg",
-    "imageAlt": "Faucon fleet telemetry landing page with a map preview",
-    "domain": "faucon · telemetry"
+    "updatedAt": "2026-12-20T09:00:00.000Z",
+    "href": "https://faucon.77.216.226.166.sslip.io:8443/",
+    "image": "/work/faucon-telemetry.jpg",
+    "imageAlt": "Faucon container telemetry landing page with a 3D port scene and live tracking messaging",
+    "domain": "faucon · live"
   },
   {
     "slug": "locatcam",
